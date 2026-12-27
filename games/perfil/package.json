@@ -1,0 +1,13 @@
+{
+  "name": "@games/perfil",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/plugin.tsx",
+  "dependencies": {
+    "@hub/game-sdk": "*",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

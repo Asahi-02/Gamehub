@@ -1,0 +1,2616 @@
+{
+  "meta": {
+    "nome": "Baralho Inicial — Cultura Pop & Geral (v2.1)",
+    "descricao": "260 cartas em português reformuladas com 3 referências de universos distintos conectadas por uma Palavra-Chave concreta e intuitiva para a Rodada Relâmpago.",
+    "idioma": "pt-BR",
+    "versao": "2.1.0",
+    "categorias": [
+      "Personalidades",
+      "Filmes, Televisão e Música",
+      "Vale Tudo"
+    ],
+    "total_cartas": 260
+  },
+  "cartas": [
+    {
+      "id": "smn_001",
+      "personalidade": "Lionel Messi",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Super Campeões",
+      "subtipo_filmes_tv_musica": "Anime",
+      "vale_tudo": "Chuteira",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Futebol"
+    },
+    {
+      "id": "smn_002",
+      "personalidade": "Donald Trump",
+      "subtipo_personalidade": "Político",
+      "filmes_tv_musica": "Garfield",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Cenoura",
+      "subtipo_vale_tudo": "Alimento",
+      "palavra_chave": "Laranja"
+    },
+    {
+      "id": "smn_003",
+      "personalidade": "Ariel",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Procurando Nemo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Concha",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Mar"
+    },
+    {
+      "id": "smn_004",
+      "personalidade": "Simba",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Madagascar",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Girafa",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Savana"
+    },
+    {
+      "id": "smn_005",
+      "personalidade": "Ross Geller",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Jurassic Park",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Fóssil",
+      "subtipo_vale_tudo": "Ciência",
+      "palavra_chave": "Dinossauro"
+    },
+    {
+      "id": "smn_006",
+      "personalidade": "Elsa",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Happy Feet",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pinguim",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Gelo"
+    },
+    {
+      "id": "smn_007",
+      "personalidade": "Ayrton Senna",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Velozes e Furiosos",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Bandeira Quadriculada",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Corrida"
+    },
+    {
+      "id": "smn_008",
+      "personalidade": "Peter Parker",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "A Teia de Charlotte",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tarântula",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Aranha"
+    },
+    {
+      "id": "smn_009",
+      "personalidade": "Gordon Ramsay",
+      "subtipo_personalidade": "Chef",
+      "filmes_tv_musica": "Ratatouille",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Panela de Pressão",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Cozinha"
+    },
+    {
+      "id": "smn_010",
+      "personalidade": "Harry Houdini",
+      "subtipo_personalidade": "Mágico",
+      "filmes_tv_musica": "Truque de Mestre",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cartola",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Mágica"
+    },
+    {
+      "id": "smn_011",
+      "personalidade": "Jack Sparrow",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "One Piece",
+      "subtipo_filmes_tv_musica": "Anime",
+      "vale_tudo": "Tapa-olho",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Pirata"
+    },
+    {
+      "id": "smn_012",
+      "personalidade": "Hermione Granger",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Abracadabra",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Caldeirão",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Bruxa"
+    },
+    {
+      "id": "smn_013",
+      "personalidade": "Neil Armstrong",
+      "subtipo_personalidade": "Astronauta",
+      "filmes_tv_musica": "Star Wars",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Telescópio",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Espaço"
+    },
+    {
+      "id": "smn_014",
+      "personalidade": "Frodo Bolseiro",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Single Ladies (Beyoncé)",
+      "subtipo_filmes_tv_musica": "Música",
+      "vale_tudo": "Aliança de Ouro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Anel"
+    },
+    {
+      "id": "smn_015",
+      "personalidade": "Alan Turing",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "Matrix",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Teclado",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Computador"
+    },
+    {
+      "id": "smn_016",
+      "personalidade": "Jack Dawson",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Barco do Amor",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Âncora",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Navio"
+    },
+    {
+      "id": "smn_017",
+      "personalidade": "Muhammad Ali",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Rocky: Um Lutador",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Luva de Couro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Boxe"
+    },
+    {
+      "id": "smn_018",
+      "personalidade": "Michael Jordan",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Space Jam",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cesta com Tabela",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Basquete"
+    },
+    {
+      "id": "smn_019",
+      "personalidade": "Willy Wonka",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Chocolat",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cacau",
+      "subtipo_vale_tudo": "Fruta",
+      "palavra_chave": "Chocolate"
+    },
+    {
+      "id": "smn_020",
+      "personalidade": "Hulk",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "Shrek",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Esmeralda",
+      "subtipo_vale_tudo": "Pedra",
+      "palavra_chave": "Verde"
+    },
+    {
+      "id": "smn_021",
+      "personalidade": "Chuck Noland",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Lost",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Coqueiro",
+      "subtipo_vale_tudo": "Planta",
+      "palavra_chave": "Ilha"
+    },
+    {
+      "id": "smn_022",
+      "personalidade": "Aang",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Wind of Change (Scorpions)",
+      "subtipo_filmes_tv_musica": "Música",
+      "vale_tudo": "Moinho",
+      "subtipo_vale_tudo": "Construção",
+      "palavra_chave": "Vento"
+    },
+    {
+      "id": "smn_023",
+      "personalidade": "Marie Curie",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "Breaking Bad",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Tabela Periódica",
+      "subtipo_vale_tudo": "Ciência",
+      "palavra_chave": "Química"
+    },
+    {
+      "id": "smn_024",
+      "personalidade": "Robin Hood",
+      "subtipo_personalidade": "Lendário",
+      "filmes_tv_musica": "La Casa de Papel",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Cofre de Banco",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Roubo"
+    },
+    {
+      "id": "smn_025",
+      "personalidade": "Madonna",
+      "subtipo_personalidade": "Cantora",
+      "filmes_tv_musica": "Stranger Things",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Fita Cassete",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Anos 80"
+    },
+    {
+      "id": "smn_026",
+      "personalidade": "Daenerys Targaryen",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Como Treinar o Seu Dragão",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Fósforo",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Fogo"
+    },
+    {
+      "id": "smn_027",
+      "personalidade": "Joel Miller",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "The Walking Dead",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Cemitério",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Zumbi"
+    },
+    {
+      "id": "smn_028",
+      "personalidade": "Michael Scott",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Lobo de Wall Street",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Grampeador",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Escritório"
+    },
+    {
+      "id": "smn_029",
+      "personalidade": "Dr. House",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Grey's Anatomy",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Estetoscópio",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Hospital"
+    },
+    {
+      "id": "smn_030",
+      "personalidade": "Rachel Green",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Toy Story",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Abraço",
+      "subtipo_vale_tudo": "Gesto",
+      "palavra_chave": "Amizade"
+    },
+    {
+      "id": "smn_031",
+      "personalidade": "Sheldon Cooper",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "The Big Bang Theory",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Cubo Mágico",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Nerd"
+    },
+    {
+      "id": "smn_032",
+      "personalidade": "Shakira",
+      "subtipo_personalidade": "Cantora",
+      "filmes_tv_musica": "Encanto",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Café Arábica",
+      "subtipo_vale_tudo": "Bebida",
+      "palavra_chave": "Colômbia"
+    },
+    {
+      "id": "smn_033",
+      "personalidade": "Naruto Uzumaki",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Karatê Kid",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Shuriken",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Ninja"
+    },
+    {
+      "id": "smn_034",
+      "personalidade": "Pikachu",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Thor",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tomada",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Raio"
+    },
+    {
+      "id": "smn_035",
+      "personalidade": "Davi (Bíblia)",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Attack on Titan",
+      "subtipo_filmes_tv_musica": "Anime",
+      "vale_tudo": "Arranha-céu",
+      "subtipo_vale_tudo": "Construção",
+      "palavra_chave": "Gigante"
+    },
+    {
+      "id": "smn_036",
+      "personalidade": "Zorro",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Demon Slayer",
+      "subtipo_filmes_tv_musica": "Anime",
+      "vale_tudo": "Katana",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Espada"
+    },
+    {
+      "id": "smn_037",
+      "personalidade": "Hayao Miyazaki",
+      "subtipo_personalidade": "Diretor",
+      "filmes_tv_musica": "Velozes e Furiosos: Desafio em Tóquio",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Sushi",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Japão"
+    },
+    {
+      "id": "smn_038",
+      "personalidade": "Luffy",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Os Goonies",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Baú de Moedas",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Tesouro"
+    },
+    {
+      "id": "smn_039",
+      "personalidade": "Saitama",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Clube da Luta",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Saco de Pancada",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Soco"
+    },
+    {
+      "id": "smn_040",
+      "personalidade": "Seong Gi-hun",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Jogos Vorazes",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Bússola",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Sobrevivência"
+    },
+    {
+      "id": "smn_041",
+      "personalidade": "Thomas Shelby",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Poderoso Chefão",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Chapéu Fedora",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Máfia"
+    },
+    {
+      "id": "smn_042",
+      "personalidade": "Jake Peralta",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Tropa de Elite",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Algema",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Polícia"
+    },
+    {
+      "id": "smn_043",
+      "personalidade": "James Bond",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Homens de Preto",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Gravata",
+      "subtipo_vale_tudo": "Roupa",
+      "palavra_chave": "Terno"
+    },
+    {
+      "id": "smn_044",
+      "personalidade": "Ted Lasso",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Coach Carter",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Apito",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Treinador"
+    },
+    {
+      "id": "smn_045",
+      "personalidade": "Marty McFly",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Doctor Who",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Ampulheta",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Tempo"
+    },
+    {
+      "id": "smn_046",
+      "personalidade": "Stephen Hawking",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "Interestelar",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Maçã Caindo",
+      "subtipo_vale_tudo": "Ciência",
+      "palavra_chave": "Gravidade"
+    },
+    {
+      "id": "smn_047",
+      "personalidade": "Freddy Krueger",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Origem (Inception)",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Travesseiro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Sonho"
+    },
+    {
+      "id": "smn_048",
+      "personalidade": "Stephen King",
+      "subtipo_personalidade": "Autor",
+      "filmes_tv_musica": "Invocação do Mal",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Grito",
+      "subtipo_vale_tudo": "Som",
+      "palavra_chave": "Terror"
+    },
+    {
+      "id": "smn_049",
+      "personalidade": "Steven Spielberg",
+      "subtipo_personalidade": "Diretor",
+      "filmes_tv_musica": "Procurando Dory",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Barbatana",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Tubarão"
+    },
+    {
+      "id": "smn_050",
+      "personalidade": "Mestre Yoda",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "E.T. - O Extraterrestre",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Disco Voador",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Alienígena"
+    },
+    {
+      "id": "smn_051",
+      "personalidade": "Indiana Jones",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Múmia",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Fóssil de Vaso",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Arqueologia"
+    },
+    {
+      "id": "smn_052",
+      "personalidade": "Stan Lee",
+      "subtipo_personalidade": "Autor",
+      "filmes_tv_musica": "Os Incríveis",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Capa Vermelha",
+      "subtipo_vale_tudo": "Roupa",
+      "palavra_chave": "Super-herói"
+    },
+    {
+      "id": "smn_053",
+      "personalidade": "Coringa",
+      "subtipo_personalidade": "Vilão",
+      "filmes_tv_musica": "It: A Coisa",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Nariz Vermelho",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Palhaço"
+    },
+    {
+      "id": "smn_054",
+      "personalidade": "Bruce Wayne",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "Hotel Transilvânia",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Caverna",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Morcego"
+    },
+    {
+      "id": "smn_055",
+      "personalidade": "Margot Robbie",
+      "subtipo_personalidade": "Atriz",
+      "filmes_tv_musica": "Barbie",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Flamingo",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Rosa"
+    },
+    {
+      "id": "smn_056",
+      "personalidade": "Albert Einstein",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "Chernobyl",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Urânio",
+      "subtipo_vale_tudo": "Química",
+      "palavra_chave": "Bomba Nuclear"
+    },
+    {
+      "id": "smn_057",
+      "personalidade": "Paul Atreides",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Aladdin",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Camelo",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Deserto"
+    },
+    {
+      "id": "smn_058",
+      "personalidade": "Furiosa",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Mad Max",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Galão Vermelho",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Combustível"
+    },
+    {
+      "id": "smn_059",
+      "personalidade": "Ethan Hunt",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "007: Skyfall",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Escuta Secreta",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Espião"
+    },
+    {
+      "id": "smn_060",
+      "personalidade": "Keanu Reeves",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Kill Bill",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Alvo",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Vingança"
+    },
+    {
+      "id": "smn_061",
+      "personalidade": "Freddie Mercury",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "The Crown",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Coroa de Ouro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Rainha"
+    },
+    {
+      "id": "smn_062",
+      "personalidade": "Michael Jackson",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "Mamma Mia!",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Microfone",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Pop"
+    },
+    {
+      "id": "smn_063",
+      "personalidade": "John Lennon",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "20.000 Léguas Submarinas",
+      "subtipo_filmes_tv_musica": "Livro/Filme",
+      "vale_tudo": "Periscópio",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Submarino"
+    },
+    {
+      "id": "smn_064",
+      "personalidade": "Jimi Hendrix",
+      "subtipo_personalidade": "Músico",
+      "filmes_tv_musica": "Escola de Rock",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Palheta",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Guitarra"
+    },
+    {
+      "id": "smn_065",
+      "personalidade": "Adele",
+      "subtipo_personalidade": "Cantora",
+      "filmes_tv_musica": "Sherlock",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Big Ben",
+      "subtipo_vale_tudo": "Monumento",
+      "palavra_chave": "Londres"
+    },
+    {
+      "id": "smn_066",
+      "personalidade": "Taylor Swift",
+      "subtipo_personalidade": "Cantora",
+      "filmes_tv_musica": "Bohemian Rhapsody",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Estádio Lotado",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Show"
+    },
+    {
+      "id": "smn_067",
+      "personalidade": "Elvis Presley",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "Se Beber, Não Case!",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Roleta",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Las Vegas"
+    },
+    {
+      "id": "smn_068",
+      "personalidade": "Eminem",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "Hamilton",
+      "subtipo_filmes_tv_musica": "Musical",
+      "vale_tudo": "Rima",
+      "subtipo_vale_tudo": "Conceito",
+      "palavra_chave": "Rap"
+    },
+    {
+      "id": "smn_069",
+      "personalidade": "Jungkook (BTS)",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "Parasita",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Kimchi",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Coreia do Sul"
+    },
+    {
+      "id": "smn_070",
+      "personalidade": "Lady Gaga",
+      "subtipo_personalidade": "Cantora",
+      "filmes_tv_musica": "007: Cassino Royale",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Ás de Espadas",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Baralho"
+    },
+    {
+      "id": "smn_071",
+      "personalidade": "Bob Marley",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "Cool Runnings",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Dreadlocks",
+      "subtipo_vale_tudo": "Estilo",
+      "palavra_chave": "Jamaica"
+    },
+    {
+      "id": "smn_072",
+      "personalidade": "Elton John",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "Amadeus",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Teclas Pretas e Brancas",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Piano"
+    },
+    {
+      "id": "smn_073",
+      "personalidade": "Rihanna",
+      "subtipo_personalidade": "Cantora",
+      "filmes_tv_musica": "Umbrella",
+      "subtipo_filmes_tv_musica": "Música",
+      "vale_tudo": "Galocha",
+      "subtipo_vale_tudo": "Roupa",
+      "palavra_chave": "Chuva"
+    },
+    {
+      "id": "smn_074",
+      "personalidade": "Bruno Mars",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "Footloose",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Globo Espelhado",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Dança"
+    },
+    {
+      "id": "smn_075",
+      "personalidade": "Daft Punk",
+      "subtipo_personalidade": "Dupla",
+      "filmes_tv_musica": "WALL-E",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Chip de Silício",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Robô"
+    },
+    {
+      "id": "smn_076",
+      "personalidade": "Beethoven",
+      "subtipo_personalidade": "Compositor",
+      "filmes_tv_musica": "Fantasia",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Batuta",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Orquestra"
+    },
+    {
+      "id": "smn_077",
+      "personalidade": "Frank Sinatra",
+      "subtipo_personalidade": "Cantor",
+      "filmes_tv_musica": "Onze Homens e um Segredo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Ficha de Pôquer",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Cassino"
+    },
+    {
+      "id": "smn_078",
+      "personalidade": "Woody",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Uma Aventura LEGO",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Bolinha de Gude",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Brinquedo"
+    },
+    {
+      "id": "smn_079",
+      "personalidade": "Mike Wazowski",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Stranger Things",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Armário Escuro",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Monstro"
+    },
+    {
+      "id": "smn_080",
+      "personalidade": "Carl Fredricksen",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Volta ao Mundo em 80 Dias",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Gás Hélio",
+      "subtipo_vale_tudo": "Química",
+      "palavra_chave": "Balão"
+    },
+    {
+      "id": "smn_081",
+      "personalidade": "Frida Kahlo",
+      "subtipo_personalidade": "Artista",
+      "filmes_tv_musica": "Viva: A Vida é uma Festa",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Taco",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "México"
+    },
+    {
+      "id": "smn_082",
+      "personalidade": "Bruce Lee",
+      "subtipo_personalidade": "Ator/Lutador",
+      "filmes_tv_musica": "Kung Fu Panda",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Faixa Preta",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Karatê"
+    },
+    {
+      "id": "smn_083",
+      "personalidade": "Gru",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Rei Leão",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Risada Maligna",
+      "subtipo_vale_tudo": "Som",
+      "palavra_chave": "Vilão"
+    },
+    {
+      "id": "smn_084",
+      "personalidade": "Salsicha",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "101 Dálmatas",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Coleira",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Cachorro"
+    },
+    {
+      "id": "smn_085",
+      "personalidade": "Frajola",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Tom e Jerry",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Queijo Suíço",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Rato"
+    },
+    {
+      "id": "smn_086",
+      "personalidade": "Ben Tennyson",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "De Volta para o Futuro",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Ponteiro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Relógio"
+    },
+    {
+      "id": "smn_087",
+      "personalidade": "Bob Esponja",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Lilo & Stitch",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Coroa de Fruta",
+      "subtipo_vale_tudo": "Alimento",
+      "palavra_chave": "Abacaxi"
+    },
+    {
+      "id": "smn_088",
+      "personalidade": "Homer Simpson",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Meu Malvado Favorito",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Girassol",
+      "subtipo_vale_tudo": "Planta",
+      "palavra_chave": "Amarelo"
+    },
+    {
+      "id": "smn_089",
+      "personalidade": "Pernalonga",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Alice no País das Maravilhas",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Páscoa",
+      "subtipo_vale_tudo": "Data",
+      "palavra_chave": "Coelho"
+    },
+    {
+      "id": "smn_090",
+      "personalidade": "Mickey Mouse",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Jurassic World",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Montanha-Russa",
+      "subtipo_vale_tudo": "Atração",
+      "palavra_chave": "Parque"
+    },
+    {
+      "id": "smn_091",
+      "personalidade": "Cinderela",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Bela e a Fera",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "00:00",
+      "subtipo_vale_tudo": "Horário",
+      "palavra_chave": "Meia-Noite"
+    },
+    {
+      "id": "smn_092",
+      "personalidade": "Bela Adormecida",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Bela Adormecida",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Despertador",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Sono"
+    },
+    {
+      "id": "smn_093",
+      "personalidade": "Capitão Gancho",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Peter Pan",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Crocodilo",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Jacaré"
+    },
+    {
+      "id": "smn_094",
+      "personalidade": "Stitch",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Moana",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Ukulele",
+      "subtipo_vale_tudo": "Instrumento",
+      "palavra_chave": "Havaí"
+    },
+    {
+      "id": "smn_095",
+      "personalidade": "Steve (Minecraft)",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Tetris",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cubo Mágico",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Bloco"
+    },
+    {
+      "id": "smn_096",
+      "personalidade": "Mario",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Os Smurfs",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Champignon",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Cogumelo"
+    },
+    {
+      "id": "smn_097",
+      "personalidade": "Link",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Enrolados",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tiara",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Princesa"
+    },
+    {
+      "id": "smn_098",
+      "personalidade": "Kratos",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Percy Jackson",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Monte Olimpo",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Grécia"
+    },
+    {
+      "id": "smn_099",
+      "personalidade": "Sonic",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "The Flash",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Guepardo",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Velocidade"
+    },
+    {
+      "id": "smn_100",
+      "personalidade": "Lara Croft",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Uncharted",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Bússola Antiga",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Aventura"
+    },
+    {
+      "id": "smn_101",
+      "personalidade": "Steve Jobs",
+      "subtipo_personalidade": "Empresário",
+      "filmes_tv_musica": "Branca de Neve",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pomar",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Maçã"
+    },
+    {
+      "id": "smn_102",
+      "personalidade": "Mark Zuckerberg",
+      "subtipo_personalidade": "Empresário",
+      "filmes_tv_musica": "Detona Ralph",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Wi-Fi",
+      "subtipo_vale_tudo": "Tecnologia",
+      "palavra_chave": "Internet"
+    },
+    {
+      "id": "smn_103",
+      "personalidade": "Elon Musk",
+      "subtipo_personalidade": "Empresário",
+      "filmes_tv_musica": "O Vingador do Futuro",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Planeta Vermelho",
+      "subtipo_vale_tudo": "Astronomia",
+      "palavra_chave": "Marte"
+    },
+    {
+      "id": "smn_104",
+      "personalidade": "Nikola Tesla",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "Frankenstein",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Lâmpada",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Eletricidade"
+    },
+    {
+      "id": "smn_105",
+      "personalidade": "Gasparzinho",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Sexto Sentido",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Lençol Branco",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Fantasma"
+    },
+    {
+      "id": "smn_106",
+      "personalidade": "Rei Arthur",
+      "subtipo_personalidade": "Lendário",
+      "filmes_tv_musica": "Shrek",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Armadura de Ferro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Cavaleiro"
+    },
+    {
+      "id": "smn_107",
+      "personalidade": "Scott Lang",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "Vida de Inseto",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Piquenique",
+      "subtipo_vale_tudo": "Evento",
+      "palavra_chave": "Formiga"
+    },
+    {
+      "id": "smn_108",
+      "personalidade": "Clint Eastwood",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Toy Story",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Ferradura",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Faroeste"
+    },
+    {
+      "id": "smn_109",
+      "personalidade": "Chun-Li",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Mortal Kombat",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Fliperama",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Luta"
+    },
+    {
+      "id": "smn_110",
+      "personalidade": "William Shakespeare",
+      "subtipo_personalidade": "Autor",
+      "filmes_tv_musica": "Titanic",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Buquê de Rosas",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Romance"
+    },
+    {
+      "id": "smn_111",
+      "personalidade": "George Orwell",
+      "subtipo_personalidade": "Autor",
+      "filmes_tv_musica": "Black Mirror",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Câmera de Segurança",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Vigilância"
+    },
+    {
+      "id": "smn_112",
+      "personalidade": "Conde Drácula",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Crepúsculo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Alho",
+      "subtipo_vale_tudo": "Alimento",
+      "palavra_chave": "Vampiro"
+    },
+    {
+      "id": "smn_113",
+      "personalidade": "Chapeleiro Maluco",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Bridgerton",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Xícara de Porcelana",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Chá"
+    },
+    {
+      "id": "smn_114",
+      "personalidade": "Poseidon",
+      "subtipo_personalidade": "Mitologia",
+      "filmes_tv_musica": "Aquaman",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tridente",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Oceano"
+    },
+    {
+      "id": "smn_115",
+      "personalidade": "Katniss Everdeen",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Valente",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Aljava",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Arco e Flecha"
+    },
+    {
+      "id": "smn_116",
+      "personalidade": "Aslan",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Madagascar",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Juba",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Leão"
+    },
+    {
+      "id": "smn_117",
+      "personalidade": "Napoleão Bonaparte",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "O Gambito da Rainha",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Tabuleiro 64 Casas",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Xadrez"
+    },
+    {
+      "id": "smn_118",
+      "personalidade": "Leonardo da Vinci",
+      "subtipo_personalidade": "Artista",
+      "filmes_tv_musica": "Com Amor, Van Gogh",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pincel",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Pintura"
+    },
+    {
+      "id": "smn_119",
+      "personalidade": "Agatha Christie",
+      "subtipo_personalidade": "Autora",
+      "filmes_tv_musica": "Scooby-Doo",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Lupa",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Detetive"
+    },
+    {
+      "id": "smn_120",
+      "personalidade": "Dante Alighieri",
+      "subtipo_personalidade": "Autor",
+      "filmes_tv_musica": "Pompeia",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Lava",
+      "subtipo_vale_tudo": "Natureza",
+      "palavra_chave": "Vulcão"
+    },
+    {
+      "id": "smn_121",
+      "personalidade": "Maria Antonieta",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "O Fabuloso Destino de Amélie Poulain",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Croissant",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "França"
+    },
+    {
+      "id": "smn_122",
+      "personalidade": "Winston Churchill",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "O Resgate do Soldado Ryan",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tanque",
+      "subtipo_vale_tudo": "Veículo",
+      "palavra_chave": "Guerra"
+    },
+    {
+      "id": "smn_123",
+      "personalidade": "Cleópatra",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "A Múmia",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pirâmide",
+      "subtipo_vale_tudo": "Monumento",
+      "palavra_chave": "Egito"
+    },
+    {
+      "id": "smn_124",
+      "personalidade": "Júlio César",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Gladiador",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pizza",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Itália"
+    },
+    {
+      "id": "smn_125",
+      "personalidade": "Zeus",
+      "subtipo_personalidade": "Mitologia",
+      "filmes_tv_musica": "Hércules",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Nuvem Negra",
+      "subtipo_vale_tudo": "Natureza",
+      "palavra_chave": "Trovão"
+    },
+    {
+      "id": "smn_126",
+      "personalidade": "Ragnar Lothbrok",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Thor: Ragnarok",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Barco com Dragão",
+      "subtipo_vale_tudo": "Veículo",
+      "palavra_chave": "Viking"
+    },
+    {
+      "id": "smn_127",
+      "personalidade": "O Pequeno Príncipe",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Cosmos",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Saturno",
+      "subtipo_vale_tudo": "Astronomia",
+      "palavra_chave": "Planeta"
+    },
+    {
+      "id": "smn_128",
+      "personalidade": "Pinóquio",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Mentiroso",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Nariz Grande",
+      "subtipo_vale_tudo": "Característica",
+      "palavra_chave": "Mentira"
+    },
+    {
+      "id": "smn_129",
+      "personalidade": "Anne Frank",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Querido John",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Caderno com Cadeado",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Diário"
+    },
+    {
+      "id": "smn_130",
+      "personalidade": "Galileu Galilei",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "Star Trek",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Constelação",
+      "subtipo_vale_tudo": "Astronomia",
+      "palavra_chave": "Estrela"
+    },
+    {
+      "id": "smn_131",
+      "personalidade": "Charles Darwin",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "King Kong",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Banana",
+      "subtipo_vale_tudo": "Fruta",
+      "palavra_chave": "Macaco"
+    },
+    {
+      "id": "smn_132",
+      "personalidade": "Louis Pasteur",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "Contágio",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Seringa",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Vacina"
+    },
+    {
+      "id": "smn_133",
+      "personalidade": "Greta Thunberg",
+      "subtipo_personalidade": "Ativista",
+      "filmes_tv_musica": "O Dia Depois de Amanhã",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Termômetro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Clima"
+    },
+    {
+      "id": "smn_134",
+      "personalidade": "Bear Grylls",
+      "subtipo_personalidade": "Aventureiro",
+      "filmes_tv_musica": "Up: Altas Aventuras",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Barraca",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Acampamento"
+    },
+    {
+      "id": "smn_135",
+      "personalidade": "Aron Ralston",
+      "subtipo_personalidade": "Aventureiro",
+      "filmes_tv_musica": "Evereste",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Corda de Escalada",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Montanha"
+    },
+    {
+      "id": "smn_136",
+      "personalidade": "Tarzan",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Jumanji",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cipó",
+      "subtipo_vale_tudo": "Planta",
+      "palavra_chave": "Selva"
+    },
+    {
+      "id": "smn_137",
+      "personalidade": "Zé Colmeia",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Regresso",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Hibernação",
+      "subtipo_vale_tudo": "Natureza",
+      "palavra_chave": "Urso"
+    },
+    {
+      "id": "smn_138",
+      "personalidade": "Tigrão",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "As Aventuras de Pi",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Listras Laranja",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Tigre"
+    },
+    {
+      "id": "smn_139",
+      "personalidade": "Barry B. Benson",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Ursinho Pooh",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Ferrão",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Abelha"
+    },
+    {
+      "id": "smn_140",
+      "personalidade": "Charles Chaplin",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "O Artista",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Bengala",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Cinema Mudo"
+    },
+    {
+      "id": "smn_141",
+      "personalidade": "Vincent van Gogh",
+      "subtipo_personalidade": "Artista",
+      "filmes_tv_musica": "O Código Da Vinci",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Moldura",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Museu"
+    },
+    {
+      "id": "smn_142",
+      "personalidade": "Wolfgang Mozart",
+      "subtipo_personalidade": "Compositor",
+      "filmes_tv_musica": "Whiplash",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Partitura",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Música"
+    },
+    {
+      "id": "smn_143",
+      "personalidade": "Martin Luther King Jr.",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Imagine (John Lennon)",
+      "subtipo_filmes_tv_musica": "Música",
+      "vale_tudo": "Pomba Branca",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Paz"
+    },
+    {
+      "id": "smn_144",
+      "personalidade": "Nelson Mandela",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Invictus",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cabo da Boa Esperança",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "África do Sul"
+    },
+    {
+      "id": "smn_145",
+      "personalidade": "Amelia Earhart",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Top Gun",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Aeroporto",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Avião"
+    },
+    {
+      "id": "smn_146",
+      "personalidade": "Jackie Chan",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Cobra Kai",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Kimono",
+      "subtipo_vale_tudo": "Roupa",
+      "palavra_chave": "Artes Marciais"
+    },
+    {
+      "id": "smn_147",
+      "personalidade": "Cristiano Ronaldo",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Ted Lasso",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Bola na Rede",
+      "subtipo_vale_tudo": "Esporte",
+      "palavra_chave": "Gol"
+    },
+    {
+      "id": "smn_148",
+      "personalidade": "LeBron James",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "High School Musical",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Bola Laranja",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Quadra"
+    },
+    {
+      "id": "smn_149",
+      "personalidade": "Lewis Hamilton",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Ford vs Ferrari",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pneu",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Carro"
+    },
+    {
+      "id": "smn_150",
+      "personalidade": "Babe Ruth",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "O Homem que Mudou o Jogo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Taco de Madeira",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Beisebol"
+    },
+    {
+      "id": "smn_151",
+      "personalidade": "Tony Hawk",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "De Volta para o Futuro",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Rampa",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Skate"
+    },
+    {
+      "id": "smn_152",
+      "personalidade": "Kelly Slater",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Tá Dando Onda",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Prancha",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Surfe"
+    },
+    {
+      "id": "smn_153",
+      "personalidade": "Usain Bolt",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Carruagens de Fogo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tocha",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Olimpíadas"
+    },
+    {
+      "id": "smn_154",
+      "personalidade": "Serena Williams",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Rivais (Challengers)",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Raquete",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Tênis"
+    },
+    {
+      "id": "smn_155",
+      "personalidade": "Michael Phelps",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Procurando Nemo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Óculos de Mergulho",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Natação"
+    },
+    {
+      "id": "smn_156",
+      "personalidade": "Simone Biles",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "O Rei do Show",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Trampolim",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Ginástica"
+    },
+    {
+      "id": "smn_157",
+      "personalidade": "Tiger Woods",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Clube dos Pilantras",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Taco e Buraco 18",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Golfe"
+    },
+    {
+      "id": "smn_158",
+      "personalidade": "Tom Brady",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Um Sonho Possível",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Capacete com Grade",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Futebol Americano"
+    },
+    {
+      "id": "smn_159",
+      "personalidade": "Shoyo Hinata",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Náufrago",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Rede Alta",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Vôlei"
+    },
+    {
+      "id": "smn_160",
+      "personalidade": "Pelé",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Rio",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cristo Redentor",
+      "subtipo_vale_tudo": "Monumento",
+      "palavra_chave": "Brasil"
+    },
+    {
+      "id": "smn_161",
+      "personalidade": "Gisele Bündchen",
+      "subtipo_personalidade": "Modelo",
+      "filmes_tv_musica": "O Diabo Veste Prada",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Salto Alto",
+      "subtipo_vale_tudo": "Roupa",
+      "palavra_chave": "Moda"
+    },
+    {
+      "id": "smn_162",
+      "personalidade": "Coco Chanel",
+      "subtipo_personalidade": "Estilista",
+      "filmes_tv_musica": "Ratatouille",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Torre Eiffel",
+      "subtipo_vale_tudo": "Monumento",
+      "palavra_chave": "Paris"
+    },
+    {
+      "id": "smn_163",
+      "personalidade": "Warren Buffett",
+      "subtipo_personalidade": "Empresário",
+      "filmes_tv_musica": "A Grande Aposta",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Dólar",
+      "subtipo_vale_tudo": "Moeda",
+      "palavra_chave": "Dinheiro"
+    },
+    {
+      "id": "smn_164",
+      "personalidade": "Ray Kroc",
+      "subtipo_personalidade": "Empresário",
+      "filmes_tv_musica": "Pulp Fiction",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Batata Frita",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Hambúrguer"
+    },
+    {
+      "id": "smn_165",
+      "personalidade": "Carmy Berzatto",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "MasterChef",
+      "subtipo_filmes_tv_musica": "Programa",
+      "vale_tudo": "Avental",
+      "subtipo_vale_tudo": "Roupa",
+      "palavra_chave": "Restaurante"
+    },
+    {
+      "id": "smn_166",
+      "personalidade": "Papa Francisco",
+      "subtipo_personalidade": "Líder",
+      "filmes_tv_musica": "Anjos e Demônios",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Sino de Igreja",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Vaticano"
+    },
+    {
+      "id": "smn_167",
+      "personalidade": "Rainha Elizabeth II",
+      "subtipo_personalidade": "Monarca",
+      "filmes_tv_musica": "A Princesa e o Plebeu",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Trono",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Realeza"
+    },
+    {
+      "id": "smn_168",
+      "personalidade": "Walt Disney",
+      "subtipo_personalidade": "Empresário",
+      "filmes_tv_musica": "Os Simpsons",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Lápis de Cor",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Desenho"
+    },
+    {
+      "id": "smn_169",
+      "personalidade": "Ghostface",
+      "subtipo_personalidade": "Vilão",
+      "filmes_tv_musica": "Matrix",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Orelhão",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Telefone"
+    },
+    {
+      "id": "smn_170",
+      "personalidade": "Samara Morgan",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Stranger Things",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Fita VHS",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Televisão"
+    },
+    {
+      "id": "smn_171",
+      "personalidade": "Jason Voorhees",
+      "subtipo_personalidade": "Vilão",
+      "filmes_tv_musica": "Mighty Ducks",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Máscara Branca",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Hóquei"
+    },
+    {
+      "id": "smn_172",
+      "personalidade": "Michael Myers",
+      "subtipo_personalidade": "Vilão",
+      "filmes_tv_musica": "O Estranho Mundo de Jack",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Abóbora",
+      "subtipo_vale_tudo": "Planta",
+      "palavra_chave": "Halloween"
+    },
+    {
+      "id": "smn_173",
+      "personalidade": "Jigsaw",
+      "subtipo_personalidade": "Vilão",
+      "filmes_tv_musica": "Esqueceram de Mim",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Ratoeira",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Armadilha"
+    },
+    {
+      "id": "smn_174",
+      "personalidade": "Wandinha Addams",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Batman",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Corvo",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Preto"
+    },
+    {
+      "id": "smn_175",
+      "personalidade": "Tim Burton",
+      "subtipo_personalidade": "Diretor",
+      "filmes_tv_musica": "O Grinch",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Árvore Decorada",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Natal"
+    },
+    {
+      "id": "smn_176",
+      "personalidade": "Clark Kent",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Máskara",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Bigode Falso",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Disfarce"
+    },
+    {
+      "id": "smn_177",
+      "personalidade": "Wolverine",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "A Múmia",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Garra",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Lobo"
+    },
+    {
+      "id": "smn_178",
+      "personalidade": "Mulher-Maravilha",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "Indiana Jones",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Corda Dourada",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Laço"
+    },
+    {
+      "id": "smn_179",
+      "personalidade": "Groot",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Avatar",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Raiz",
+      "subtipo_vale_tudo": "Natureza",
+      "palavra_chave": "Árvore"
+    },
+    {
+      "id": "smn_180",
+      "personalidade": "Capitão América",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "300",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Bandeira dos EUA",
+      "subtipo_vale_tudo": "Símbolo",
+      "palavra_chave": "Escudo"
+    },
+    {
+      "id": "smn_181",
+      "personalidade": "Eddie Munson",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Caverna do Dragão",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Dado de 20 Lados",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "RPG"
+    },
+    {
+      "id": "smn_182",
+      "personalidade": "Tio Patinhas",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Hobbit",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Barras Brilhantes",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Ouro"
+    },
+    {
+      "id": "smn_183",
+      "personalidade": "Terry Crews",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Se Beber, Não Case!",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Gargalhada",
+      "subtipo_vale_tudo": "Som",
+      "palavra_chave": "Comédia"
+    },
+    {
+      "id": "smn_184",
+      "personalidade": "Julius Rock",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Auto da Compadecida",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cofrinho de Porco",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Economia"
+    },
+    {
+      "id": "smn_185",
+      "personalidade": "Seu Madruga",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Grande Família",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Aluguel",
+      "subtipo_vale_tudo": "Conceito",
+      "palavra_chave": "Vila"
+    },
+    {
+      "id": "smn_186",
+      "personalidade": "Chapolin Colorado",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Homem-Aranha",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Morango",
+      "subtipo_vale_tudo": "Fruta",
+      "palavra_chave": "Vermelho"
+    },
+    {
+      "id": "smn_187",
+      "personalidade": "Confúcio",
+      "subtipo_personalidade": "Filósofo",
+      "filmes_tv_musica": "Mulan",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Muralha",
+      "subtipo_vale_tudo": "Monumento",
+      "palavra_chave": "China"
+    },
+    {
+      "id": "smn_188",
+      "personalidade": "Gênio da Lâmpada",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Pequena Sereia",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Estrela Cadente",
+      "subtipo_vale_tudo": "Astronomia",
+      "palavra_chave": "Desejo"
+    },
+    {
+      "id": "smn_189",
+      "personalidade": "William Wallace",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Valente",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Gaita de Foles",
+      "subtipo_vale_tudo": "Instrumento",
+      "palavra_chave": "Escócia"
+    },
+    {
+      "id": "smn_190",
+      "personalidade": "Bela",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Harry Potter",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Estante de Livros",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Biblioteca"
+    },
+    {
+      "id": "smn_191",
+      "personalidade": "Meryl Streep",
+      "subtipo_personalidade": "Atriz",
+      "filmes_tv_musica": "La La Land",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Microfone de Palco",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Musical"
+    },
+    {
+      "id": "smn_192",
+      "personalidade": "Hugh Jackman",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Dumbo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Lona Listrada",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Circo"
+    },
+    {
+      "id": "smn_193",
+      "personalidade": "Jim Carrey",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Big Brother",
+      "subtipo_filmes_tv_musica": "Programa",
+      "vale_tudo": "Câmera Escondida",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Reality Show"
+    },
+    {
+      "id": "smn_194",
+      "personalidade": "Rowan Atkinson",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Tempos Modernos",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Silêncio",
+      "subtipo_vale_tudo": "Conceito",
+      "palavra_chave": "Mímica"
+    },
+    {
+      "id": "smn_195",
+      "personalidade": "Johnny Depp",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Enrolados",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tesoura",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Cabelo"
+    },
+    {
+      "id": "smn_196",
+      "personalidade": "Anitta",
+      "subtipo_personalidade": "Cantora",
+      "filmes_tv_musica": "Rio",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Confete",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Carnaval"
+    },
+    {
+      "id": "smn_197",
+      "personalidade": "Mauricio de Sousa",
+      "subtipo_personalidade": "Autor",
+      "filmes_tv_musica": "Homem-Aranha no Aranhaverso",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Balão de Fala",
+      "subtipo_vale_tudo": "Símbolo",
+      "palavra_chave": "Quadrinhos"
+    },
+    {
+      "id": "smn_198",
+      "personalidade": "Ayrton Senna",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Carros 2",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Capacete",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Fórmula 1"
+    },
+    {
+      "id": "smn_199",
+      "personalidade": "Neymar",
+      "subtipo_personalidade": "Atleta",
+      "filmes_tv_musica": "Ted Lasso",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Pênalti",
+      "subtipo_vale_tudo": "Esporte",
+      "palavra_chave": "Bola"
+    },
+    {
+      "id": "smn_200",
+      "personalidade": "Xuxa",
+      "subtipo_personalidade": "Apresentadora",
+      "filmes_tv_musica": "Os Jetsons",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Disco Voador",
+      "subtipo_vale_tudo": "Veículo",
+      "palavra_chave": "Nave"
+    },
+    {
+      "id": "smn_201",
+      "personalidade": "Papai Noel",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Frozen",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Trenó",
+      "subtipo_vale_tudo": "Veículo",
+      "palavra_chave": "Neve"
+    },
+    {
+      "id": "smn_202",
+      "personalidade": "Shrek",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Princesa e o Sapo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Vitória-Régia",
+      "subtipo_vale_tudo": "Planta",
+      "palavra_chave": "Pântano"
+    },
+    {
+      "id": "smn_203",
+      "personalidade": "Buzz Lightyear",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Interestelar",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Capacete Espacial",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Astronauta"
+    },
+    {
+      "id": "smn_204",
+      "personalidade": "Pica-Pau",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Rio",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Ninho",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Pássaro"
+    },
+    {
+      "id": "smn_205",
+      "personalidade": "Garfield",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Aristogatas",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Novelo de Lã",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Gato"
+    },
+    {
+      "id": "smn_206",
+      "personalidade": "Dumbo",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Era do Gelo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tromba",
+      "subtipo_vale_tudo": "Animal",
+      "palavra_chave": "Elefante"
+    },
+    {
+      "id": "smn_207",
+      "personalidade": "Bambi",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Robin Hood",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pinheiro",
+      "subtipo_vale_tudo": "Planta",
+      "palavra_chave": "Floresta"
+    },
+    {
+      "id": "smn_208",
+      "personalidade": "Winnie the Pooh",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Bee Movie",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Colmeia",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Mel"
+    },
+    {
+      "id": "smn_209",
+      "personalidade": "Rapunzel",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Shrek",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Escada em Caracol",
+      "subtipo_vale_tudo": "Construção",
+      "palavra_chave": "Torre"
+    },
+    {
+      "id": "smn_210",
+      "personalidade": "Branca de Neve",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Senhor dos Anéis",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Picareta",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Anão"
+    },
+    {
+      "id": "smn_211",
+      "personalidade": "Mulan",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Coração Valente",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Escudo e Lança",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Guerreiro"
+    },
+    {
+      "id": "smn_212",
+      "personalidade": "Moana",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Piratas do Caribe",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Remo",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Barco"
+    },
+    {
+      "id": "smn_213",
+      "personalidade": "Wall-E",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Capitão Planeta",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Lixeira Colorida",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Reciclagem"
+    },
+    {
+      "id": "smn_214",
+      "personalidade": "Relâmpago McQueen",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Initial D",
+      "subtipo_filmes_tv_musica": "Anime",
+      "vale_tudo": "Asfalto",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Pista"
+    },
+    {
+      "id": "smn_215",
+      "personalidade": "Nemo",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Bob Esponja",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Aquário",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Peixe"
+    },
+    {
+      "id": "smn_216",
+      "personalidade": "Scooby-Doo",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Snoopy",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Casinha de Madeira",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Osso"
+    },
+    {
+      "id": "smn_217",
+      "personalidade": "Popeye",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Ratatouille",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Salada",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Espinafre"
+    },
+    {
+      "id": "smn_218",
+      "personalidade": "Pantera Negra",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "O Rei Leão",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Savana",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "África"
+    },
+    {
+      "id": "smn_219",
+      "personalidade": "Doutor Estranho",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "Rick and Morty",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Espelho Mágico",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Portal"
+    },
+    {
+      "id": "smn_220",
+      "personalidade": "Homem de Ferro",
+      "subtipo_personalidade": "Super-herói",
+      "filmes_tv_musica": "RoboCop",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Parafuso",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Metal"
+    },
+    {
+      "id": "smn_221",
+      "personalidade": "Cebolinha",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Chaves",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Estilingue",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Bairro"
+    },
+    {
+      "id": "smn_222",
+      "personalidade": "Magali",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Fantástica Fábrica de Chocolate",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Melancia",
+      "subtipo_vale_tudo": "Fruta",
+      "palavra_chave": "Fome"
+    },
+    {
+      "id": "smn_223",
+      "personalidade": "Cascão",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Cantando na Chuva",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Chuveiro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Banho"
+    },
+    {
+      "id": "smn_224",
+      "personalidade": "Chaves",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Ratatouille",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Presunto e Pão",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Sanduíche"
+    },
+    {
+      "id": "smn_225",
+      "personalidade": "Homer Simpson",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Brooklyn Nine-Nine",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Glacê Rosa",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Rosquinha"
+    },
+    {
+      "id": "smn_226",
+      "personalidade": "Garfield",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "A Dama e o Vagabundo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Molho de Tomate",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Macarrão"
+    },
+    {
+      "id": "smn_227",
+      "personalidade": "Willy Wonka",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Detona Ralph",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pirulito",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Doce"
+    },
+    {
+      "id": "smn_228",
+      "personalidade": "Remy",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Tom e Jerry",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Fondue",
+      "subtipo_vale_tudo": "Comida",
+      "palavra_chave": "Queijo"
+    },
+    {
+      "id": "smn_229",
+      "personalidade": "Tony Stark",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Lobo de Wall Street",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Jatinho Particular",
+      "subtipo_vale_tudo": "Veículo",
+      "palavra_chave": "Riqueza"
+    },
+    {
+      "id": "smn_230",
+      "personalidade": "James Bond",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Os Simpsons",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Taça de Cristal",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Bebida"
+    },
+    {
+      "id": "smn_231",
+      "personalidade": "Rachel Green",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Gilmore Girls",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Grão Torrado",
+      "subtipo_vale_tudo": "Alimento",
+      "palavra_chave": "Café"
+    },
+    {
+      "id": "smn_232",
+      "personalidade": "Goku",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Dragon Ball",
+      "subtipo_filmes_tv_musica": "Anime",
+      "vale_tudo": "Academia",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Treino"
+    },
+    {
+      "id": "smn_233",
+      "personalidade": "Ash Ketchum",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Stranger Things",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Aba Reta",
+      "subtipo_vale_tudo": "Roupa",
+      "palavra_chave": "Boné"
+    },
+    {
+      "id": "smn_234",
+      "personalidade": "Clark Kent",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Matrix",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Lente de Grau",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Óculos"
+    },
+    {
+      "id": "smn_235",
+      "personalidade": "Sherlock Holmes",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Peaky Blinders",
+      "subtipo_filmes_tv_musica": "Série",
+      "vale_tudo": "Cachimbo",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Fumaça"
+    },
+    {
+      "id": "smn_236",
+      "personalidade": "Gandalf",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Harry Potter",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Varinha",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Magia"
+    },
+    {
+      "id": "smn_237",
+      "personalidade": "Darth Vader",
+      "subtipo_personalidade": "Vilão",
+      "filmes_tv_musica": "Wall-E",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Estrela da Morte",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Galáxia"
+    },
+    {
+      "id": "smn_238",
+      "personalidade": "Heath Ledger",
+      "subtipo_personalidade": "Ator",
+      "filmes_tv_musica": "Alice no País das Maravilhas",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Baralho",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Coringa"
+    },
+    {
+      "id": "smn_239",
+      "personalidade": "Loki",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Máskara",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Pegadinha",
+      "subtipo_vale_tudo": "Ação",
+      "palavra_chave": "Travessura"
+    },
+    {
+      "id": "smn_240",
+      "personalidade": "Thanos",
+      "subtipo_personalidade": "Vilão",
+      "filmes_tv_musica": "O Senhor dos Anéis",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Diamante",
+      "subtipo_vale_tudo": "Pedra",
+      "palavra_chave": "Joia"
+    },
+    {
+      "id": "smn_241",
+      "personalidade": "Tutancâmon",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "O Príncipe do Egito",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Sarcófago",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Faraó"
+    },
+    {
+      "id": "smn_242",
+      "personalidade": "Satoshi Nakamoto",
+      "subtipo_personalidade": "Personalidade",
+      "filmes_tv_musica": "A Rede Social",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Carteira Digital",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Bitcoin"
+    },
+    {
+      "id": "smn_243",
+      "personalidade": "Ada Lovelace",
+      "subtipo_personalidade": "Cientista",
+      "filmes_tv_musica": "O Jogo da Imitação",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Zero e Um",
+      "subtipo_vale_tudo": "Ciência",
+      "palavra_chave": "Código"
+    },
+    {
+      "id": "smn_244",
+      "personalidade": "C-3PO",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Ex Machina",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "ChatGPT",
+      "subtipo_vale_tudo": "Tecnologia",
+      "palavra_chave": "Inteligência Artificial"
+    },
+    {
+      "id": "smn_245",
+      "personalidade": "R2-D2",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Detona Ralph",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Joystick",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Videogame"
+    },
+    {
+      "id": "smn_246",
+      "personalidade": "Indiana Jones",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Dora a Aventureira",
+      "subtipo_filmes_tv_musica": "Desenho",
+      "vale_tudo": "Bússola e Papel",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Mapa"
+    },
+    {
+      "id": "smn_247",
+      "personalidade": "Jack Sparrow",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Procurando Nemo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Farol",
+      "subtipo_vale_tudo": "Construção",
+      "palavra_chave": "Praia"
+    },
+    {
+      "id": "smn_248",
+      "personalidade": "Merida",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Senhor dos Anéis",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Alvo Circular",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Flecha"
+    },
+    {
+      "id": "smn_249",
+      "personalidade": "Aladdin",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Grande Lebowski",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Persa",
+      "subtipo_vale_tudo": "Estilo",
+      "palavra_chave": "Tapete"
+    },
+    {
+      "id": "smn_250",
+      "personalidade": "Pinóquio",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Moby Dick",
+      "subtipo_filmes_tv_musica": "Livro/Filme",
+      "vale_tudo": "Oceano Profundo",
+      "subtipo_vale_tudo": "Lugar",
+      "palavra_chave": "Baleia"
+    },
+    {
+      "id": "smn_251",
+      "personalidade": "Dom Quixote",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Coração de Cavaleiro",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Sela de Couro",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Cavalo"
+    },
+    {
+      "id": "smn_252",
+      "personalidade": "Frankenstein",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "De Volta para o Futuro",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Para-raios",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Tempestade"
+    },
+    {
+      "id": "smn_253",
+      "personalidade": "Drácula",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Batman",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Lua Cheia",
+      "subtipo_vale_tudo": "Astronomia",
+      "palavra_chave": "Noite"
+    },
+    {
+      "id": "smn_254",
+      "personalidade": "Lobisomem",
+      "subtipo_personalidade": "Lenda",
+      "filmes_tv_musica": "Crepúsculo",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cratera Lunar",
+      "subtipo_vale_tudo": "Astronomia",
+      "palavra_chave": "Lua"
+    },
+    {
+      "id": "smn_255",
+      "personalidade": "Cinderela",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Diabo Veste Prada",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Cadarço",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Sapato"
+    },
+    {
+      "id": "smn_256",
+      "personalidade": "Pequena Sereia",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "O Mágico de Oz",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Concha",
+      "subtipo_vale_tudo": "Natureza",
+      "palavra_chave": "Canto"
+    },
+    {
+      "id": "smn_257",
+      "personalidade": "Dorothy",
+      "subtipo_personalidade": "Personagem",
+      "filmes_tv_musica": "Twister",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Redemoinho",
+      "subtipo_vale_tudo": "Natureza",
+      "palavra_chave": "Tornado"
+    },
+    {
+      "id": "smn_258",
+      "personalidade": "Hércules",
+      "subtipo_personalidade": "Mitologia",
+      "filmes_tv_musica": "Os Incríveis",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Haltere",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Força"
+    },
+    {
+      "id": "smn_259",
+      "personalidade": "Aquiles",
+      "subtipo_personalidade": "Mitologia",
+      "filmes_tv_musica": "Rocky",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Tornozelo",
+      "subtipo_vale_tudo": "Anatomia",
+      "palavra_chave": "Calcanhar"
+    },
+    {
+      "id": "smn_260",
+      "personalidade": "Santos Dumont",
+      "subtipo_personalidade": "Histórico",
+      "filmes_tv_musica": "Up: Altas Aventuras",
+      "subtipo_filmes_tv_musica": "Filme",
+      "vale_tudo": "Asa",
+      "subtipo_vale_tudo": "Objeto",
+      "palavra_chave": "Voo"
+    }
+  ]
+}

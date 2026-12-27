@@ -1,0 +1,31 @@
+{
+  "name": "heid-gameboard-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "hub",
+    "packages/*",
+    "games/*"
+  ],
+  "scripts": {
+    "dev:hub": "npm --workspace=hub run dev",
+    "dev:say-my-name": "npm --workspace=games/say-my-name run dev",
+    "dev:monopoly": "npm --workspace=games/monopoly run dev",
+    "dev:template": "npm --workspace=games/_template run dev",
+    "build:hub": "npm --workspace=hub run build",
+    "build:say-my-name": "npm --workspace=games/say-my-name run build",
+    "build:monopoly": "npm --workspace=games/monopoly run build",
+    "build:all": "npm run build:hub && npm run build:say-my-name && npm run build:monopoly",
+    "deploy": "npm run build:all && firebase deploy"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

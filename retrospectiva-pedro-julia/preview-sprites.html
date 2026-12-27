@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prévia Hi-Bit Pixel Art — 5 Novos Sprites • Pedro &amp; Júlia</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0A0C10;
+      --card: rgba(18, 22, 32, 0.84);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #F3F5F9;
+      --muted: #94A3B8;
+      --emerald: #34D399;
+      --lilac: #D8B4FE;
+      --grad: linear-gradient(135deg, #34D399, #10B981 38%, #C084FC 75%, #D8B4FE);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% 0%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(900px 520px at 85% 10%, rgba(192, 132, 252, 0.14), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 34px 20px 68px;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    h1 em {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 60ch;
+      margin: 0 auto 24px;
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+
+    .toolbar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(18, 22, 32, 0.85);
+      border: 1px solid var(--border);
+    }
+
+    .tool-btn {
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 180ms ease;
+    }
+
+    .tool-btn:hover { color: var(--text); }
+
+    .tool-btn.is-active {
+      color: #091015;
+      background: var(--grad);
+    }
+
+    /* DESTAQUE AO VIVO: SENTADINHOS NA BORDA DA POLAROID */
+    .polaroid-demo-panel {
+      background: var(--card);
+      border: 1px solid rgba(216, 180, 254, 0.34);
+      border-radius: 26px;
+      padding: 28px 24px 36px;
+      margin-bottom: 42px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 780px) {
+      .polaroid-demo-panel {
+        grid-template-columns: 1fr 1.05fr;
+        padding: 36px 38px 40px;
+      }
+    }
+
+    .polaroid-demo-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .demo-pill {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      color: #091015;
+      background: var(--grad);
+    }
+
+    .polaroid-demo-copy h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.45rem, 3.2vw, 2rem);
+      line-height: 1.2;
+    }
+
+    .polaroid-demo-copy p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .polaroid-perch-stage {
+      display: flex;
+      justify-content: center;
+      padding-top: 82px;
+      padding-bottom: 10px;
+    }
+
+    .demo-polaroid {
+      position: relative;
+      width: min(100%, 300px);
+      background: linear-gradient(180deg, #FCFBF7 0%, #F4EFE6 100%);
+      padding: 13px 13px 44px;
+      border-radius: 4px;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(255, 255, 255, 0.25);
+      transform: rotate(-1.5deg);
+    }
+
+    .demo-polaroid-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #141923;
+    }
+
+    .demo-polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .demo-polaroid-caption {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'Caveat', cursive;
+      font-size: 1.12rem;
+      color: #252834;
+    }
+
+    .demo-polaroid-caption small {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #7E57C2;
+      letter-spacing: 0.04em;
+    }
+
+    /* Encaixe exato do sprite sentadinho na borda superior da Polaroid! */
+    .polaroid-perch-sprite {
+      position: absolute;
+      top: -107px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 172px;
+      height: 172px;
+      z-index: 4;
+      cursor: pointer;
+    }
+
+    .section-divider-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-divider-head h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+    }
+
+    .section-divider-head span {
+      font-size: 0.82rem;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-bottom: 44px;
+    }
+
+    .sprite-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 240ms ease, border-color 240ms ease;
+    }
+
+    .sprite-card--new {
+      border-color: rgba(52, 211, 153, 0.34);
+    }
+
+    .sprite-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(216, 180, 254, 0.5);
+    }
+
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 270px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 10px;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 50% 65%, rgba(192, 132, 252, 0.14), transparent 64%),
+        radial-gradient(circle at 30% 35%, rgba(16, 185, 129, 0.1), transparent 58%),
+        #0D111A;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    body.bg-paper .stage {
+      background-color: #FAF3E6;
+      background-image:
+        linear-gradient(to right, rgba(160, 128, 96, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160, 128, 96, 0.15) 1px, transparent 1px);
+      background-size: 18px 18px;
+      border-color: rgba(139, 90, 43, 0.35);
+    }
+
+    .hibit-sprite {
+      width: 100%;
+      height: 100%;
+      max-width: 245px;
+      max-height: 245px;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.38));
+    }
+
+    .hibit-sprite.is-popping {
+      animation: spriteTapPop 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hibit-motion-walk {
+      animation: spriteWalkBob 0.72s ease-in-out infinite;
+    }
+
+    .hibit-motion-sway {
+      animation: spriteHugSway 2.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .hibit-motion-breathe {
+      animation: spriteBreathe 3.2s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    @keyframes spriteWalkBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes spriteHugSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @keyframes spriteBreathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.018); }
+    }
+
+    @keyframes spriteTapPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.08, 0.94) translateY(-5px); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes spriteHeartFloat {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); }
+      25% { opacity: 1; transform: translate(-50%, -10px) scale(1.1); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.85); }
+    }
+
+    .pj-sprite-heart {
+      position: absolute;
+      top: 8%;
+      pointer-events: none;
+      font-size: 1.1rem;
+      z-index: 6;
+      animation: spriteHeartFloat 920ms ease-out forwards;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--lilac);
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid rgba(216, 180, 254, 0.28);
+      white-space: nowrap;
+    }
+
+    .tag--new {
+      color: #091015;
+      background: var(--grad);
+      border: none;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--emerald);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Prévia dos 5 Novos Sprites • Ainda não aplicados no site principal</span>
+      <h1>Novos Sprites <em>Pedro &amp; Júlia HD</em></h1>
+      <p class="lead">
+        Criei mais 5 animações em pixel art hi-bit — incluindo vocês dois sentadinhos em cima de uma Polaroid balançando as pernas! Clique em qualquer sprite para soltar corações.
+      </p>
+
+      <div class="toolbar" role="group" aria-label="Controles da prévia">
+        <button type="button" class="tool-btn is-active" data-bg="dark">Fundo Dark (do site)</button>
+        <button type="button" class="tool-btn" data-bg="paper">Fundo Caderno (referência)</button>
+        <button type="button" class="tool-btn" data-speed="0.65">Velocidade: Lenta</button>
+        <button type="button" class="tool-btn is-active" data-speed="1">Velocidade: Normal</button>
+        <button type="button" class="tool-btn" data-speed="1.5">Velocidade: Rápida</button>
+      </div>
+    </header>
+
+    <!-- DEMONSTRAÇÃO AO VIVO NA POLAROID -->
+    <section class="polaroid-demo-panel" aria-label="Demonstração do sprite sentado em cima de uma Polaroid">
+      <div class="polaroid-demo-copy">
+        <span class="demo-pill">Demo ao vivo na foto</span>
+        <h2>Vocês dois sentadinhos na borda da Polaroid!</h2>
+        <p>
+          Olha como fica encaixado bem na beiradinha superior de uma foto real: as mãos apoiadas na moldura branca, as perninhas balançando sobre a imagem e os coraçõezinhos subindo quando vocês encostam a cabeça!
+        </p>
+        <p>
+          Se você aprovar, podemos colocar esse sprite sentado na <strong>foto de capa</strong>, na <strong>foto favorita da PROTEQ</strong> ou em um dos <strong>Polaroids de 2027</strong>!
+        </p>
+      </div>
+
+      <div class="polaroid-perch-stage">
+        <div class="demo-polaroid">
+          <div class="polaroid-perch-sprite" id="polaroidPerchDemo" title="Toque na gente!"></div>
+          <div class="demo-polaroid-photo">
+            <img src="assets/fotos/00-capa.jpg" alt="Foto de capa de Pedro e Júlia com o casal em pixel art sentado na borda" />
+          </div>
+          <div class="demo-polaroid-caption">
+            <span>Pedro &amp; Júlia • 2026</span>
+            <small>Sentadinhos na foto ✨</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRADE DOS 5 NOVOS SPRITES -->
+    <div class="section-divider-head">
+      <h2>5 Novos Sprites (Aguardando sua aprovação)</h2>
+      <span>Ainda não aplicados no index.html</span>
+    </div>
+    <main class="grid" id="newSpritesGrid"></main>
+
+    <!-- GRADE DOS 6 JÁ INTEGRADOS -->
+    <div class="section-divider-head">
+      <h2>6 Sprites já integrados no site</h2>
+      <span>Ativos em index.html</span>
+    </div>
+    <section class="grid" id="oldSpritesGrid"></section>
+
+    <div style="text-align: center;">
+      <a class="back-link" href="index.html">← Ver site principal (com os 6 primeiros já integrados)</a>
+    </div>
+  </div>
+
+  <script src="pixel-sprites.js"></script>
+  <script>
+    const newGrid = document.getElementById('newSpritesGrid');
+    const oldGrid = document.getElementById('oldSpritesGrid');
+    const controllers = [];
+
+    // Monta o demo da Polaroid com o sprite 'sentados'
+    controllers.push(
+      window.PJPixelSprites.mount(document.getElementById('polaroidPerchDemo'), 'sentados', 1)
+    );
+
+    window.PJPixelSprites.SCENES.forEach((scene) => {
+      const isNew = scene.batch === 'new';
+      const card = document.createElement('article');
+      card.className = `sprite-card${isNew ? ' sprite-card--new' : ''}`;
+      card.innerHTML = `
+        <div class="stage"></div>
+        <div class="card-head">
+          <h3 class="card-title">${scene.title}</h3>
+          <span class="tag${isNew ? ' tag--new' : ''}">${scene.tag}</span>
+        </div>
+        <p class="card-desc">${scene.desc}</p>
+      `;
+      (isNew ? newGrid : oldGrid).appendChild(card);
+      const stage = card.querySelector('.stage');
+      controllers.push(window.PJPixelSprites.mount(stage, scene.id, 1));
+    });
+
+    document.querySelectorAll('[data-bg]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-bg]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        document.body.classList.toggle('bg-paper', btn.dataset.bg === 'paper');
+      });
+    });
+
+    document.querySelectorAll('[data-speed]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-speed]').forEach((b) => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const sp = Number(btn.dataset.speed);
+        controllers.forEach((c) => c.setSpeed(sp));
+      });
+    });
+  </script>
+</body>
+</html>

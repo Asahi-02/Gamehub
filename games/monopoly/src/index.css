@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    min-height: 100dvh;
+    background-image:
+      radial-gradient(circle at 12% 10%, rgba(124, 58, 237, 0.08), transparent 34%),
+      radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.08), transparent 32%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(circle at 15% 12%, rgba(109, 40, 217, 0.18), transparent 38%),
+      radial-gradient(circle at 85% 18%, rgba(16, 185, 129, 0.12), transparent 34%);
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-white/95 dark:bg-[#14141C]/95 border border-slate-200/80 dark:border-white/10 rounded-3xl shadow-sm backdrop-blur-md;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] hover:from-[#5B21B6] hover:to-[#6D28D9] active:scale-[0.98] text-white font-bold px-4 py-2.5 shadow-lg shadow-violet-600/20 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 disabled:opacity-45 disabled:pointer-events-none;
+  }
+  .btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] hover:from-[#059669] hover:to-[#047857] active:scale-[0.98] text-white font-bold px-4 py-2.5 shadow-lg shadow-emerald-600/20 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 disabled:opacity-45 disabled:pointer-events-none;
+  }
+  .btn-lilac {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-[#E9D5FF] hover:bg-[#DDD6FE] dark:bg-[#C084FC]/20 dark:hover:bg-[#C084FC]/30 text-[#5B21B6] dark:text-[#E9D5FF] border border-[#C084FC]/50 active:scale-[0.98] font-bold px-4 py-2.5 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 disabled:opacity-45 disabled:pointer-events-none;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold px-3.5 py-2 transition-all duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] focus-visible:ring-offset-2 disabled:opacity-45 disabled:pointer-events-none;
+  }
+  .input-field {
+    @apply w-full rounded-xl bg-slate-50 dark:bg-[#09090B]/80 border border-slate-200 dark:border-white/15 px-3.5 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7C3AED] transition-all;
+  }
+}
+
+@keyframes diceTumble {
+  0% {
+    transform: rotate(-22deg) scale(0.72) translateY(-10px);
+    opacity: 0.7;
+  }
+  35% {
+    transform: rotate(16deg) scale(1.12) translateY(3px);
+    opacity: 1;
+  }
+  65% {
+    transform: rotate(-8deg) scale(0.96) translateY(-4px);
+  }
+  100% {
+    transform: rotate(0deg) scale(1) translateY(0);
+  }
+}
+
+@keyframes pawnHop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-9px) scale(1.18);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardDeal {
+  0% {
+    transform: perspective(900px) rotateY(-18deg) translateY(20px) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: perspective(900px) rotateY(0deg) translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cardFly {
+  0% {
+    transform: translateY(28px) scale(0.78) rotate(-4deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translateY(-6px) scale(1.03) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes moneyDelta {
+  0% {
+    transform: translateY(8px) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-2px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-34px) scale(0.95);
+    opacity: 0;
+  }
+}
+
+.animate-dice-tumble {
+  animation: diceTumble 550ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-pawn-hop {
+  animation: pawnHop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-deal {
+  animation: cardDeal 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-card-fly {
+  animation: cardFly 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.animate-money-delta {
+  animation: moneyDelta 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dice-tumble,
+  .animate-pawn-hop,
+  .animate-card-deal,
+  .animate-card-fly,
+  .animate-money-delta {
+    animation: none !important;
+    transition: none !important;
+  }
+}
