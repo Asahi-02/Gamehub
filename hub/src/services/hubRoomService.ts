@@ -290,3 +290,40 @@ export function subscribeHubRankings(
     u2();
   };
 }
+
+export async function sendHubReaction(
+  roomCode: string,
+  uid: string,
+  senderName: string,
+  emoji: string
+): Promise<void> {
+  if (!db || !roomCode || !uid || !emoji) return;
+  const code = roomCode.trim().toUpperCase();
+  await set(ref(db, `hubRooms/${code}/reactions/latest`), {
+    id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    emoji,
+    senderId: uid,
+    senderName: (senderName || 'Jogador').trim().slice(0, 24),
+    createdAt: Date.now(),
+  });
+}
+
+export async function updateHubPlayerProfileInRoom(
+  roomCode: string,
+  uid: string,
+  profile: PlayerProfile
+): Promise<void> {
+  if (!db || !roomCode || !uid) return;
+  const code = roomCode.trim().toUpperCase();
+  await update(ref(db, `hubRooms/${code}/players/${uid}`), {
+    name: (profile.name || 'Jogador').trim(),
+    avatarIcon: profile.avatarIcon,
+    avatarColor: profile.avatarColor,
+  });
+}
+
+export async function resetHubSessionScores(roomCode: string): Promise<void> {
+  if (!db || !roomCode) return;
+  const code = roomCode.trim().toUpperCase();
+  await set(ref(db, `hubRooms/${code}/sessionScores`), null);
+}

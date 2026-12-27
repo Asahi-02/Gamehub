@@ -148,71 +148,89 @@ export default function DraftScreen({ room, user, isHost, privateData }) {
 
       {/* Selectable Private Cards Grid */}
       {!alreadySubmitted && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {hand.map((card) => {
-            const key = card._uid || card.id;
-            const isSelected = selectedIds.includes(key);
-            const disabled = !isSelected && selectedIds.length >= requiredKeepCount;
+        <div className="space-y-3 pb-20 sm:pb-0">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5">
+            {hand.map((card) => {
+              const key = card._uid || card.id;
+              const isSelected = selectedIds.includes(key);
+              const disabled = !isSelected && selectedIds.length >= requiredKeepCount;
 
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => toggleCard(key)}
-                disabled={disabled}
-                className={`text-left rounded-3xl p-4 border-2 transition-all relative flex flex-col justify-between gap-3 ${
-                  isSelected
-                    ? 'border-[#10B981] bg-emerald-50/70 dark:bg-emerald-500/10 shadow-lg shadow-emerald-500/15 scale-[1.01]'
-                    : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#14141C] hover:border-[#7C3AED]/60'
-                } ${disabled ? 'opacity-45 cursor-not-allowed' : ''}`}
-              >
-                {/* Selection Indicator */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                    {card.id}
-                  </span>
-                  <div
-                    className={`w-6 h-6 rounded-full flex items-center justify-center border-2 transition-colors ${
-                      isSelected
-                        ? 'bg-emerald-500 border-emerald-500 text-white'
-                        : 'border-slate-300 dark:border-white/20'
-                    }`}
-                  >
-                    {isSelected && <Check className="w-3.5 h-3.5" />}
-                  </div>
-                </div>
-
-                {isTeams ? (
-                  <div className="space-y-2">
-                    <span className={`inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${activeCategory.badgeClass}`}>
-                      {card[activeCategory.subtypeField]}
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => toggleCard(key)}
+                  disabled={disabled}
+                  className={`text-left rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 border-2 transition-all relative flex flex-col justify-between gap-2 sm:gap-3 ${
+                    isSelected
+                      ? 'border-[#10B981] bg-emerald-50/70 dark:bg-emerald-500/10 shadow-lg shadow-emerald-500/15 scale-[1.01]'
+                      : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#14141C] hover:border-[#7C3AED]/60'
+                  } ${disabled ? 'opacity-45 cursor-not-allowed' : ''}`}
+                >
+                  {/* Selection Indicator */}
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+                      {card.id}
                     </span>
-                    <p className="font-display font-bold text-lg text-slate-900 dark:text-white leading-snug">
-                      {card[activeCategory.field]}
-                    </p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Proibida: <strong className="text-rose-600 dark:text-rose-400">{card.palavra_chave}</strong>
-                    </p>
+                    <div
+                      className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center border-2 transition-colors shrink-0 ${
+                        isSelected
+                          ? 'bg-emerald-500 border-emerald-500 text-white'
+                          : 'border-slate-300 dark:border-white/20'
+                      }`}
+                    >
+                      {isSelected && <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
+                    </div>
                   </div>
-                ) : (
-                  <div className="space-y-1.5 text-xs">
-                    <p className="font-bold text-emerald-700 dark:text-emerald-300">
-                      👤 {card.personalidade}
-                    </p>
-                    <p className="font-bold text-purple-700 dark:text-[#E9D5FF]">
-                      🎬 {card.filmes_tv_musica}
-                    </p>
-                    <p className="font-bold text-violet-800 dark:text-violet-300">
-                      ✨ {card.vale_tudo}
-                    </p>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 pt-1">
-                      Proibida: <strong className="text-rose-500">{card.palavra_chave}</strong>
-                    </p>
-                  </div>
-                )}
-              </button>
-            );
-          })}
+
+                  {isTeams ? (
+                    <div className="space-y-1 sm:space-y-2">
+                      <span className={`inline-block text-[9px] sm:text-[10px] font-extrabold uppercase px-1.5 sm:px-2 py-0.5 rounded-full ${activeCategory.badgeClass}`}>
+                        {card[activeCategory.subtypeField]}
+                      </span>
+                      <p className="font-display font-bold text-sm sm:text-lg text-slate-900 dark:text-white leading-tight sm:leading-snug">
+                        {card[activeCategory.field]}
+                      </p>
+                      <p className="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 leading-tight">
+                        Proibida: <strong className="text-rose-600 dark:text-rose-400">{card.palavra_chave}</strong>
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="space-y-1 text-[10px] sm:text-xs">
+                      <p className="font-bold text-emerald-700 dark:text-emerald-300 leading-tight">
+                        👤 {card.personalidade}
+                      </p>
+                      <p className="font-bold text-purple-700 dark:text-[#E9D5FF] leading-tight">
+                        🎬 {card.filmes_tv_musica}
+                      </p>
+                      <p className="font-bold text-violet-800 dark:text-violet-300 leading-tight">
+                        ✨ {card.vale_tudo}
+                      </p>
+                      <p className="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 pt-0.5">
+                        Proibida: <strong className="text-rose-500">{card.palavra_chave}</strong>
+                      </p>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Sticky bottom confirmation bar (mobile thumb-friendly) */}
+          <div className="sticky bottom-2 z-30 sm:hidden rounded-2xl bg-white/95 dark:bg-[#14141C]/95 backdrop-blur-md border border-slate-200 dark:border-white/15 px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-2">
+            <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+              Selecionadas: <strong>{selectedIds.length}/{requiredKeepCount}</strong>
+            </span>
+            <button
+              type="button"
+              onClick={handleConfirm}
+              disabled={selectedIds.length !== requiredKeepCount || submitting}
+              className="btn-emerald px-4 py-2 text-xs"
+            >
+              <Check className="w-4 h-4" />
+              Pronto! ({selectedIds.length}/{requiredKeepCount})
+            </button>
+          </div>
         </div>
       )}
     </div>

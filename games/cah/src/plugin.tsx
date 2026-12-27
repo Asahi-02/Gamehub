@@ -9,6 +9,7 @@ import {
   PassDeviceGate,
   playSfx,
   SyncedTimer,
+  useTurnNotification,
   type GameRenderProps,
   type HouseRuleField,
   type HubGamePlugin,
@@ -126,20 +127,20 @@ const BlackCardSurface: React.FC<{ card: CahCardItem; previewCards?: CahCardItem
 }) => {
   const pick = card.pick || 1;
   return (
-    <div className="rounded-3xl bg-zinc-950 text-white border-2 border-[#7C3AED]/60 p-5 sm:p-6 shadow-2xl space-y-4">
+    <div className="rounded-2xl sm:rounded-3xl bg-zinc-950 text-white border-2 border-[#7C3AED]/60 p-3.5 sm:p-5 shadow-xl space-y-2.5">
       <div className="flex items-center justify-between gap-2 text-[10px] font-extrabold uppercase tracking-wider">
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 text-[#E9D5FF]">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/10 text-[#E9D5FF]">
           {card.rating === '18+' ? <Flame className="w-3 h-3 text-rose-400" /> : <Sparkles className="w-3 h-3 text-emerald-400" />}
           {card.rating === '18+' ? '+18' : 'LEVE'}
         </span>
-        <span className="px-2.5 py-0.5 rounded-full bg-[#7C3AED] text-white">
+        <span className="px-2 py-0.5 rounded-full bg-[#7C3AED] text-white">
           ESCOLHA {pick}
         </span>
       </div>
-      <p className="font-display font-bold text-xl sm:text-2xl leading-snug">
+      <p className="font-display font-bold text-base sm:text-xl leading-snug">
         {previewCards.length > 0 ? renderFilledBlackCard(card.text, previewCards) : card.text}
       </p>
-      <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
+      <p className="text-[9px] font-bold text-zinc-400 uppercase tracking-widest">
         Heid Gameboard · CAH
       </p>
     </div>
@@ -174,6 +175,17 @@ const CahOnlineView: React.FC<GameRenderProps<CahPublicState, CahPrivateState>> 
       prevPhaseRef.current = publicState.phase;
     }
   }, [publicState?.phase]);
+
+  const isJudgeHook = Boolean(publicState && !isSpectator && publicState.judgeId === uid);
+  const hasSubmittedHook = Boolean(publicState?.submittedPlayerIds?.includes(uid));
+  const isMyTurnCah = Boolean(
+    publicState &&
+      !isSpectator &&
+      ((publicState.phase === 'JUDGE_PICK_BLACK' && isJudgeHook) ||
+        (publicState.phase === 'JUDGING' && isJudgeHook) ||
+        (publicState.phase === 'SUBMIT_WHITE' && !isJudgeHook && !hasSubmittedHook))
+  );
+  useTurnNotification(isMyTurnCah, 'Sua vez no CAH');
 
   if (!publicState) return null;
 
@@ -387,23 +399,7 @@ const CahOnlineView: React.FC<GameRenderProps<CahPublicState, CahPrivateState>> 
                   </div>
                 ) : (
                   <>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-extrabold uppercase text-slate-500">
-                        Sua Mão ({selectedIds.length}/{pickCount} selecionada(s))
-                      </span>
-                      <button
-                        type="button"
-                        disabled={selectedIds.length !== pickCount}
-                        onClick={() =>
-                          dispatchAction('SUBMIT_WHITE', { cardIds: selectedIds })
-                        }
-                        className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 disabled:opacity-40"
-                      >
-                        <Send className="w-4 h-4" />
-                        Enviar Cartas
-                      </button>
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                       {myHand.map((card) => {
                         const orderIdx = selectedIds.indexOf(card.id);
                         const selected = orderIdx >= 0;
@@ -412,7 +408,7 @@ const CahOnlineView: React.FC<GameRenderProps<CahPublicState, CahPrivateState>> 
                             key={card.id}
                             type="button"
                             onClick={() => toggleCard(card.id)}
-                            className={`relative text-left p-3.5 rounded-2xl min-h-[112px] border-2 flex flex-col justify-between transition-all active:scale-[0.97] ${
+                            className={`relative text-left p-2.5 sm:p-3.5 rounded-2xl min-h-[84px] sm:min-h-[104px] border-2 flex flex-col justify-between transition-all active:scale-[0.97] ${
                               selected
                                 ? 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 shadow-lg -translate-y-0.5'
                                 : 'bg-white dark:bg-[#09090B]/90 border-slate-200 dark:border-white/15 hover:border-[#7C3AED]/60'
@@ -421,7 +417,7 @@ const CahOnlineView: React.FC<GameRenderProps<CahPublicState, CahPrivateState>> 
                             <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
                               {card.text}
                             </p>
-                            <div className="flex items-center justify-between pt-2">
+                            <div className="flex items-center justify-between pt-1.5">
                               <span
                                 className={`text-[9px] font-extrabold uppercase ${
                                   card.rating === '18+' ? 'text-rose-500' : 'text-emerald-600'
@@ -438,6 +434,22 @@ const CahOnlineView: React.FC<GameRenderProps<CahPublicState, CahPrivateState>> 
                           </button>
                         );
                       })}
+                    </div>
+                    <div className="sticky bottom-2 z-30 flex items-center justify-between gap-2 rounded-2xl bg-white/95 dark:bg-[#14141C]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/15 px-3.5 py-2.5 shadow-xl">
+                      <span className="text-xs font-extrabold text-slate-600 dark:text-slate-300">
+                        Selecionadas: <strong>{selectedIds.length}/{pickCount}</strong>
+                      </span>
+                      <button
+                        type="button"
+                        disabled={selectedIds.length !== pickCount}
+                        onClick={() =>
+                          dispatchAction('SUBMIT_WHITE', { cardIds: selectedIds })
+                        }
+                        className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-1.5 disabled:opacity-40"
+                      >
+                        <Send className="w-4 h-4" />
+                        Enviar Cartas
+                      </button>
                     </div>
                   </>
                 )}
@@ -543,7 +555,14 @@ const CahOnlineView: React.FC<GameRenderProps<CahPublicState, CahPrivateState>> 
         </div>
       )}
 
-      <ActionLogFeed entries={publicState.logs || []} />
+      <details className="rounded-2xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 overflow-hidden">
+        <summary className="px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-500 cursor-pointer select-none">
+          Histórico de Ações ({(publicState.logs || []).length})
+        </summary>
+        <div className="p-2 pt-0">
+          <ActionLogFeed entries={publicState.logs || []} />
+        </div>
+      </details>
     </div>
   );
 };
@@ -680,30 +699,9 @@ const CahLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
       .filter(Boolean) as CahCardItem[];
 
     return (
-      <div className="max-w-4xl mx-auto space-y-4">
+      <div className="max-w-4xl mx-auto space-y-3">
         <BlackCardSurface card={pub.blackCard} previewCards={selectedCards} />
-        <div className="flex items-center justify-between">
-          <span className="text-sm font-bold">
-            {actor.name}: escolha {selectedIds.length}/{pickCount} carta(s)
-          </span>
-          <button
-            type="button"
-            disabled={selectedIds.length !== pickCount}
-            onClick={() => {
-              const snap = applySubmitWhiteCards(pub, secret, actor.id, selectedIds, rules);
-              setPub(snap.publicState);
-              setSecret(snap.secretState);
-              setSelectedIds([]);
-              setGateOpen(false);
-              setSubmitCursor((prev) => prev + 1);
-              playSfx('card');
-            }}
-            className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-bold text-sm disabled:opacity-45"
-          >
-            Enviar & Esconder
-          </button>
-        </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {hand.map((c) => {
             const idx = selectedIds.indexOf(c.id);
             return (
@@ -719,21 +717,42 @@ const CahLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
                       : prev
                   )
                 }
-                className={`p-3.5 rounded-2xl border-2 text-left min-h-[100px] ${
+                className={`p-2.5 sm:p-3.5 rounded-2xl border-2 text-left min-h-[82px] sm:min-h-[98px] flex flex-col justify-between transition-all ${
                   idx >= 0
-                    ? 'bg-emerald-500/15 border-emerald-500'
+                    ? 'bg-emerald-500/15 border-emerald-500 shadow-md'
                     : 'bg-white dark:bg-[#14141C] border-slate-200 dark:border-white/10'
                 }`}
               >
-                <p className="text-xs sm:text-sm font-bold">{c.text}</p>
+                <p className="text-xs sm:text-sm font-bold leading-snug">{c.text}</p>
                 {idx >= 0 && (
-                  <span className="inline-block mt-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold">
+                  <span className="self-end mt-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold">
                     #{idx + 1}
                   </span>
                 )}
               </button>
             );
           })}
+        </div>
+        <div className="sticky bottom-2 z-30 flex items-center justify-between gap-2 rounded-2xl bg-white/95 dark:bg-[#14141C]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/15 px-3.5 py-2.5 shadow-xl">
+          <span className="text-xs sm:text-sm font-extrabold">
+            {actor.name}: {selectedIds.length}/{pickCount} carta(s)
+          </span>
+          <button
+            type="button"
+            disabled={selectedIds.length !== pickCount}
+            onClick={() => {
+              const snap = applySubmitWhiteCards(pub, secret, actor.id, selectedIds, rules);
+              setPub(snap.publicState);
+              setSecret(snap.secretState);
+              setSelectedIds([]);
+              setGateOpen(false);
+              setSubmitCursor((prev) => prev + 1);
+              playSfx('card');
+            }}
+            className="px-5 py-2 rounded-xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-bold text-xs sm:text-sm disabled:opacity-45"
+          >
+            Enviar & Esconder
+          </button>
         </div>
       </div>
     );

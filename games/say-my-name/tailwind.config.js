@@ -1,6 +1,10 @@
+import { fileURLToPath } from 'node:url';
+
+const dir = fileURLToPath(new URL('.', import.meta.url)).replace(/\\/g, '/');
+
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
+  content: [`${dir}index.html`, `${dir}src/**/*.{js,jsx}`],
   darkMode: 'class',
   theme: {
     extend: {

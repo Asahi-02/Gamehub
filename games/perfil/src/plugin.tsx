@@ -9,6 +9,7 @@ import {
   PassDeviceGate,
   playSfx,
   SyncedTimer,
+  useTurnNotification,
   type GameRenderProps,
   type HouseRuleField,
   type HubGamePlugin,
@@ -104,7 +105,7 @@ const ClueGrid: React.FC<{
   canPick: boolean;
   onPick: (num: number) => void;
 }> = ({ revealedClues, lastPickedNumber, canPick, onPick }) => (
-  <div className="grid grid-cols-5 sm:grid-cols-10 gap-2">
+  <div className="grid grid-cols-5 sm:grid-cols-10 gap-1.5 sm:gap-2">
     {Array.from({ length: 20 }, (_, i) => i + 1).map((num) => {
       const opened = Boolean(revealedClues?.[num]);
       const isLast = num === lastPickedNumber;
@@ -114,7 +115,7 @@ const ClueGrid: React.FC<{
           type="button"
           disabled={!canPick || opened}
           onClick={() => onPick(num)}
-          className={`h-11 rounded-xl font-display font-bold text-base tabular-nums border-2 transition-all ${
+          className={`h-9 sm:h-10 rounded-xl font-display font-bold text-sm sm:text-base tabular-nums border-2 transition-all ${
             opened
               ? isLast
                 ? 'bg-emerald-500 text-white border-emerald-400 shadow-md scale-105'
@@ -148,6 +149,15 @@ const PerfilOnlineView: React.FC<
       prevStepRef.current = publicState.subStep;
     }
   }, [publicState?.subStep, publicState?.lastResult?.winnerId]);
+
+  const isMyTurnPF = Boolean(
+    publicState &&
+      !isSpectator &&
+      publicState.phase !== 'FINISHED' &&
+      publicState.activeGuesserId === uid &&
+      publicState.subStep !== 'ROUND_END'
+  );
+  useTurnNotification(isMyTurnPF, 'Sua vez no Perfil');
 
   if (!publicState) return null;
 
@@ -205,7 +215,7 @@ const PerfilOnlineView: React.FC<
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-4">
+    <div className="max-w-5xl mx-auto space-y-2.5 sm:space-y-3">
       <CoachBanner
         stepLabel={`Carta ${publicState.round}/${publicState.roundsCount} · ${revealedCount}/20 dicas · Valendo ${nextPoints} pts`}
         title={
@@ -290,7 +300,7 @@ const PerfilOnlineView: React.FC<
       )}
 
       {/* Main Board */}
-      <div className="surface-card p-4 sm:p-6 space-y-5">
+      <div className="surface-card p-3.5 sm:p-5 space-y-3">
         <ClueGrid
           revealedClues={publicState.revealedClues || {}}
           lastPickedNumber={publicState.lastPickedNumber}
@@ -300,11 +310,11 @@ const PerfilOnlineView: React.FC<
 
         {/* Last Clue Spotlight */}
         {publicState.lastPickedNumber && publicState.revealedClues?.[publicState.lastPickedNumber] && (
-          <div className="animate-card-enter rounded-3xl bg-gradient-to-br from-[#6D28D9]/10 to-emerald-500/10 border-2 border-emerald-500/35 p-4 sm:p-5 text-center">
-            <span className="inline-block px-3 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold uppercase mb-1.5">
+          <div className="animate-card-enter rounded-2xl bg-gradient-to-br from-[#6D28D9]/10 to-emerald-500/10 border-2 border-emerald-500/35 p-3 sm:p-4 text-center">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-extrabold uppercase mb-1">
               Dica #{publicState.lastPickedNumber}
             </span>
-            <p className="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+            <p className="font-display font-bold text-base sm:text-xl text-slate-900 dark:text-white leading-snug">
               {publicState.revealedClues[publicState.lastPickedNumber]}
             </p>
           </div>
@@ -312,7 +322,7 @@ const PerfilOnlineView: React.FC<
 
         {/* Guess / Pass controls */}
         {isMyTurn && publicState.subStep === 'GUESS_OR_PASS' && (
-          <div className="max-w-lg mx-auto flex flex-col sm:flex-row gap-2.5">
+          <div className="max-w-lg mx-auto flex flex-col sm:flex-row gap-2">
             <input
               type="text"
               maxLength={45}
@@ -324,23 +334,25 @@ const PerfilOnlineView: React.FC<
                 }
               }}
               placeholder="Seu palpite..."
-              className="flex-1 rounded-2xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-white/15 px-4 py-3 text-base font-bold"
+              className="flex-1 rounded-2xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-white/15 px-3.5 py-2.5 text-sm sm:text-base font-bold"
             />
-            <button
-              type="button"
-              disabled={!guessDraft.trim()}
-              onClick={() => dispatchAction('SUBMIT_GUESS', { guess: guessDraft })}
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-45"
-            >
-              <Send className="w-4 h-4" /> Chutar
-            </button>
-            <button
-              type="button"
-              onClick={() => dispatchAction('PASS_GUESS')}
-              className="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs font-bold inline-flex items-center justify-center gap-1"
-            >
-              <SkipForward className="w-4 h-4" /> Passar
-            </button>
+            <div className="grid grid-cols-2 sm:flex gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={!guessDraft.trim()}
+                onClick={() => dispatchAction('SUBMIT_GUESS', { guess: guessDraft })}
+                className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 disabled:opacity-45"
+              >
+                <Send className="w-4 h-4" /> Chutar
+              </button>
+              <button
+                type="button"
+                onClick={() => dispatchAction('PASS_GUESS')}
+                className="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1"
+              >
+                <SkipForward className="w-4 h-4" /> Passar
+              </button>
+            </div>
           </div>
         )}
 
@@ -414,7 +426,14 @@ const PerfilOnlineView: React.FC<
         )}
       </div>
 
-      <ActionLogFeed entries={publicState.logs || []} />
+      <details className="rounded-2xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 overflow-hidden">
+        <summary className="px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-500 cursor-pointer select-none">
+          Histórico de Ações ({(publicState.logs || []).length})
+        </summary>
+        <div className="p-2 pt-0">
+          <ActionLogFeed entries={publicState.logs || []} />
+        </div>
+      </details>
     </div>
   );
 };
@@ -500,7 +519,7 @@ const PerfilLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
     .sort((a, b) => a.num - b.num);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-4">
+    <div className="max-w-4xl mx-auto space-y-2.5 sm:space-y-3">
       {mediator && mediatorSeen && pub.subStep !== 'ROUND_END' && (
         <div className="rounded-2xl border-2 border-[#7C3AED] bg-[#E9D5FF]/60 dark:bg-[#6D28D9]/25 p-4 flex items-center justify-between gap-2">
           <div>
@@ -521,15 +540,17 @@ const PerfilLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
 
       <CoachBanner
         stepLabel={`Carta ${pub.round}/${pub.roundsCount} · ${revealedCount}/20 dicas · Valendo ${Math.max(1, 21 - revealedCount)} pts`}
-        title={`Vez de ${activeGuesser?.name}: ${
+        title={
           pub.subStep === 'PICK_NUMBER'
-            ? 'escolha uma dica!'
+            ? `Vez de ${activeGuesser?.name}: escolha uma dica!`
             : pub.subStep === 'GUESS_OR_PASS'
-            ? 'dê seu palpite ou passe!'
+            ? `Vez de ${activeGuesser?.name}: dê seu palpite ou passe!`
             : pub.subStep === 'MEDIATOR_JUDGE'
-            ? `Mediador avaliando “${pub.pendingGuess}”`
-            : `Era “${pub.lastResult?.answer}”!`
-        }`}
+            ? `Mediador avaliando “${pub.pendingGuess}” de ${activeGuesser?.name}`
+            : pub.lastResult?.winnerName
+            ? `${pub.lastResult.winnerName} acertou: “${pub.lastResult.answer}”!`
+            : `Fim da carta! A resposta era “${pub.lastResult?.answer}”`
+        }
         tone={pub.subStep === 'ROUND_END' ? 'emerald' : 'purple'}
       />
 
@@ -551,7 +572,7 @@ const PerfilLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
         </div>
       </div>
 
-      <div className="rounded-3xl bg-white dark:bg-[#14141C] border border-slate-200 dark:border-white/10 p-4 sm:p-6 space-y-4">
+      <div className="rounded-3xl bg-white dark:bg-[#14141C] border border-slate-200 dark:border-white/10 p-3 sm:p-5 space-y-2.5 sm:space-y-3.5">
         <ClueGrid
           revealedClues={pub.revealedClues || {}}
           lastPickedNumber={pub.lastPickedNumber}
@@ -563,11 +584,13 @@ const PerfilLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
         />
 
         {pub.lastPickedNumber && pub.revealedClues?.[pub.lastPickedNumber] && (
-          <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/35 p-4 text-center">
+          <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/35 px-3.5 py-2.5 text-center">
             <span className="text-[10px] font-extrabold uppercase text-emerald-600">
               Dica #{pub.lastPickedNumber}
             </span>
-            <p className="font-display font-bold text-xl">{pub.revealedClues[pub.lastPickedNumber]}</p>
+            <p className="font-display font-bold text-base sm:text-xl leading-snug">
+              {pub.revealedClues[pub.lastPickedNumber]}
+            </p>
           </div>
         )}
 
@@ -577,29 +600,39 @@ const PerfilLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
               type="text"
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
-              placeholder="Seu palpite..."
-              className="flex-1 rounded-2xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-white/15 px-4 py-3 text-base font-bold"
-            />
-            <button
-              type="button"
-              disabled={!draft.trim()}
-              onClick={() => {
-                const next = applySubmitGuessPF(pub, secret, draft, activeGuesser?.name || 'Jogador', 0);
-                setPub(next);
-                setDraft('');
-                playSfx(next.subStep === 'ROUND_END' ? 'correct' : 'wrong');
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && draft.trim()) {
+                  const next = applySubmitGuessPF(pub, secret, draft, activeGuesser?.name || 'Jogador', 0);
+                  setPub(next);
+                  setDraft('');
+                  playSfx(next.subStep === 'ROUND_END' ? 'correct' : 'wrong');
+                }
               }}
-              className="px-5 py-3 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-bold text-sm"
-            >
-              Chutar
-            </button>
-            <button
-              type="button"
-              onClick={() => setPub(applyPassGuessPF(pub, secret, activeGuesser?.name || 'Jogador', 0))}
-              className="px-4 py-3 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs font-bold"
-            >
-              Passar
-            </button>
+              placeholder="Seu palpite..."
+              className="flex-1 rounded-2xl bg-slate-50 dark:bg-[#09090B] border border-slate-200 dark:border-white/15 px-3.5 py-2.5 text-sm sm:text-base font-bold"
+            />
+            <div className="grid grid-cols-2 sm:flex gap-2 shrink-0">
+              <button
+                type="button"
+                disabled={!draft.trim()}
+                onClick={() => {
+                  const next = applySubmitGuessPF(pub, secret, draft, activeGuesser?.name || 'Jogador', 0);
+                  setPub(next);
+                  setDraft('');
+                  playSfx(next.subStep === 'ROUND_END' ? 'correct' : 'wrong');
+                }}
+                className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#10B981] to-[#059669] text-white font-bold text-sm"
+              >
+                Chutar
+              </button>
+              <button
+                type="button"
+                onClick={() => setPub(applyPassGuessPF(pub, secret, activeGuesser?.name || 'Jogador', 0))}
+                className="px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-white/10 text-xs sm:text-sm font-bold"
+              >
+                Passar
+              </button>
+            </div>
           </div>
         )}
 
@@ -641,13 +674,18 @@ const PerfilLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
         )}
 
         {revealedEntries.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs max-h-48 overflow-y-auto">
-            {revealedEntries.map((r) => (
-              <div key={r.num} className="p-2 rounded-xl bg-slate-50 dark:bg-white/5">
-                <strong>#{r.num}:</strong> {r.text}
-              </div>
-            ))}
-          </div>
+          <details className="rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 overflow-hidden">
+            <summary className="px-3 py-1.5 text-[11px] font-extrabold text-slate-500 cursor-pointer select-none">
+              Dicas abertas ({revealedEntries.length}/20)
+            </summary>
+            <div className="p-2 pt-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs max-h-36 overflow-y-auto">
+              {revealedEntries.map((r) => (
+                <div key={r.num} className="p-2 rounded-lg bg-white dark:bg-[#14141C]">
+                  <strong>#{r.num}:</strong> {r.text}
+                </div>
+              ))}
+            </div>
+          </details>
         )}
       </div>
     </div>

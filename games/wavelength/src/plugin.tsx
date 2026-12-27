@@ -9,6 +9,7 @@ import {
   PassDeviceGate,
   playSfx,
   SyncedTimer,
+  useTurnNotification,
   type GameRenderProps,
   type HouseRuleField,
   type HubGamePlugin,
@@ -127,26 +128,65 @@ const WavelengthOnlineView: React.FC<
     }
   }, [publicState?.phase, publicState?.needleAngle, publicState?.lastResult?.points]);
 
+  const myPlayer = room.players?.[uid];
+  const isPsychic = Boolean(publicState && publicState.psychicId === uid);
+  const isTeams = publicState?.mode === 'teams';
+  const canMoveDialHook = Boolean(
+    publicState &&
+      !isSpectator &&
+      publicState.phase === 'TEAM_DIAL' &&
+      !isPsychic &&
+      (!isTeams || myPlayer?.teamId === publicState.activeTeamId || isHost)
+  );
+  const canOppGuessHook = Boolean(
+    publicState &&
+      !isSpectator &&
+      publicState.phase === 'OPPONENT_SIDE' &&
+      isTeams &&
+      (myPlayer?.teamId === publicState.opponentTeamId || isHost)
+  );
+  const isMyTurnHook = Boolean(
+    publicState &&
+      ((publicState.phase === 'PSYCHIC_CLUE' && isPsychic && !isSpectator) ||
+        canMoveDialHook ||
+        canOppGuessHook)
+  );
+  useTurnNotification(isMyTurnHook, 'Sua vez em Sintonia');
+
+  useEffect(() => {
+    if (!canMoveDialHook) return undefined;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const step = e.shiftKey ? 5 : 1;
+        const delta = e.key === 'ArrowLeft' ? -step : step;
+        const next = Math.max(0, Math.min(180, localAngle + delta));
+        setLocalAngle(next);
+        lastEmitRef.current = Date.now();
+        dispatchAction('MOVE_DIAL', { angle: next });
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        dispatchAction('LOCK_DIAL', { angle: localAngle });
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [canMoveDialHook, localAngle, dispatchAction]);
+
   if (!publicState) return null;
 
-  const myPlayer = room.players?.[uid];
   const psychic = room.players?.[publicState.psychicId];
-  const isPsychic = publicState.psychicId === uid;
-  const isTeams = publicState.mode === 'teams';
   const activeTeam = publicState.teams.find((t) => t.id === publicState.activeTeamId);
   const oppTeam = publicState.teams.find((t) => t.id === publicState.opponentTeamId);
 
-  const canMoveDial =
-    !isSpectator &&
-    publicState.phase === 'TEAM_DIAL' &&
-    !isPsychic &&
-    (!isTeams || myPlayer?.teamId === publicState.activeTeamId || isHost);
-
-  const canOppGuess =
-    !isSpectator &&
-    publicState.phase === 'OPPONENT_SIDE' &&
-    isTeams &&
-    (myPlayer?.teamId === publicState.opponentTeamId || isHost);
+  const canMoveDial = canMoveDialHook;
+  const canOppGuess = canOppGuessHook;
 
   const handleDialChange = (angle: number) => {
     setLocalAngle(angle);
@@ -265,7 +305,7 @@ const WavelengthOnlineView: React.FC<
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-4">
+    <div className="max-w-5xl mx-auto space-y-2.5 sm:space-y-3">
       <CoachBanner
         stepLabel={`Rodada ${publicState.round}${!isTeams ? ` / ${publicState.coopRounds}` : ''} · ${isTeams ? `Meta ${publicState.targetScore} pts` : 'Cooperativo'}`}
         title={bannerTitle}
@@ -286,57 +326,52 @@ const WavelengthOnlineView: React.FC<
       />
 
       {/* Scoreboard Bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {isTeams ? (
           publicState.teams.map((t) => {
             const isTurn = t.id === publicState.activeTeamId;
             return (
               <div
                 key={t.id}
-                className={`rounded-2xl border-2 px-4 py-3 flex items-center justify-between transition-all ${
+                className={`rounded-2xl border-2 px-3.5 py-2 flex items-center justify-between transition-all ${
                   isTurn
                     ? 'bg-white dark:bg-[#14141C] shadow-md'
                     : 'bg-slate-50/70 dark:bg-white/[0.03] opacity-85'
                 }`}
                 style={{ borderColor: isTurn ? t.color : `${t.color}44` }}
               >
-                <div className="flex items-center gap-2.5">
-                  <span className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: t.color }} />
-                  <div>
-                    <p className="font-display font-bold text-base text-slate-900 dark:text-white leading-none">
-                      {t.name}
-                    </p>
+                <div className="flex items-center gap-2">
+                  <span className="w-3 h-3 rounded-full" style={{ backgroundColor: t.color }} />
+                  <p className="font-display font-bold text-sm text-slate-900 dark:text-white leading-none">
+                    {t.name}
                     {isTurn && (
-                      <span className="text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">
-                        Vez atual
+                      <span className="ml-2 text-[9px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400">
+                        • Vez
                       </span>
                     )}
-                  </div>
+                  </p>
                 </div>
-                <span className="font-display font-bold text-2xl tabular-nums text-slate-900 dark:text-white">
+                <span className="font-display font-bold text-xl tabular-nums text-slate-900 dark:text-white">
                   {publicState.teamScores[t.id] || 0}
-                  <span className="text-xs text-slate-400 font-semibold">/{publicState.targetScore}</span>
+                  <span className="text-[11px] text-slate-400 font-semibold">/{publicState.targetScore}</span>
                 </span>
               </div>
             );
           })
         ) : (
-          <div className="sm:col-span-2 rounded-2xl border-2 border-emerald-500/40 bg-white dark:bg-[#14141C] px-5 py-3 flex items-center justify-between">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase text-slate-500">Pontuação do Grupo</p>
-              <p className="font-display font-bold text-lg">
-                Rodada {publicState.round} de {publicState.coopRounds}
-              </p>
-            </div>
-            <span className="font-display font-bold text-3xl tabular-nums text-emerald-600 dark:text-emerald-400">
-              {publicState.coopScore} <span className="text-sm text-slate-400">pts</span>
+          <div className="sm:col-span-2 rounded-2xl border-2 border-emerald-500/40 bg-white dark:bg-[#14141C] px-4 py-2 flex items-center justify-between">
+            <p className="font-display font-bold text-sm">
+              Cooperativo · Rodada {publicState.round}/{publicState.coopRounds}
+            </p>
+            <span className="font-display font-bold text-2xl tabular-nums text-emerald-600 dark:text-emerald-400">
+              {publicState.coopScore} <span className="text-xs text-slate-400">pts</span>
             </span>
           </div>
         )}
       </div>
 
       {/* Main Board */}
-      <div className="surface-card p-4 sm:p-6 space-y-5">
+      <div className="surface-card p-3 sm:p-4 space-y-3">
         {publicState.clue && (
           <div className="text-center animate-card-enter">
             <span className="inline-block px-3 py-0.5 rounded-full bg-[#E9D5FF] dark:bg-[#6D28D9]/30 text-[#6D28D9] dark:text-[#E9D5FF] text-[10px] font-extrabold uppercase tracking-wider mb-1">
@@ -391,7 +426,7 @@ const WavelengthOnlineView: React.FC<
         )}
 
         {publicState.phase === 'TEAM_DIAL' && canMoveDial && (
-          <div className="flex justify-center pt-1">
+          <div className="flex flex-col items-center gap-1.5 pt-1">
             <button
               type="button"
               onClick={() => dispatchAction('LOCK_DIAL', { angle: localAngle })}
@@ -400,6 +435,9 @@ const WavelengthOnlineView: React.FC<
               <Check className="w-5 h-5" />
               Travar Ponteiro em {localAngle}°
             </button>
+            <p className="hidden sm:block text-[11px] text-slate-400">
+              Atalhos PC: ←/→ ajusta 1° (Shift ±5°) · Enter trava o ponteiro
+            </p>
           </div>
         )}
 
@@ -444,7 +482,14 @@ const WavelengthOnlineView: React.FC<
         )}
       </div>
 
-      <ActionLogFeed entries={publicState.logs || []} />
+      <details className="rounded-2xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 overflow-hidden">
+        <summary className="px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-500 cursor-pointer select-none">
+          Histórico de Ações ({(publicState.logs || []).length})
+        </summary>
+        <div className="p-2 pt-0">
+          <ActionLogFeed entries={publicState.logs || []} />
+        </div>
+      </details>
     </div>
   );
 };
@@ -458,6 +503,33 @@ const WavelengthLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
   const [secret, setSecret] = useState<WavelengthSecretState | null>(null);
   const [gateConfirmed, setGateConfirmed] = useState(false);
   const [clueDraft, setClueDraft] = useState('');
+
+  useEffect(() => {
+    if (!pub || !secret || pub.phase !== 'TEAM_DIAL') return undefined;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const step = e.shiftKey ? 5 : 1;
+        const delta = e.key === 'ArrowLeft' ? -step : step;
+        const next = Math.max(0, Math.min(180, pub.needleAngle + delta));
+        setPub(applyMoveDial(pub, next));
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        const active = pub.teams.find((t) => t.id === pub.activeTeamId);
+        const next = applyLockDial(pub, secret, active?.name || 'Grupo');
+        if (next.phase === 'REVEAL') playSfx('reveal');
+        setPub(next);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [pub, secret]);
 
   const playersMap: Record<string, HubRoomPlayer> = {};
   players.forEach((p) => {
@@ -551,7 +623,7 @@ const WavelengthLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
   const showTarget = pub.phase === 'PSYCHIC_CLUE' || pub.phase === 'REVEAL';
 
   return (
-    <div className="max-w-4xl mx-auto space-y-4">
+    <div className="max-w-4xl mx-auto space-y-2.5 sm:space-y-3">
       <CoachBanner
         stepLabel={`Modo Local · Rodada ${pub.round}${!isTeams ? ` / ${pub.coopRounds}` : ''}`}
         title={
@@ -595,7 +667,7 @@ const WavelengthLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
         )}
       </div>
 
-      <div className="rounded-3xl bg-white/95 dark:bg-[#14141C]/95 border border-slate-200 dark:border-white/10 p-4 sm:p-6 space-y-5 shadow-sm">
+      <div className="rounded-3xl bg-white/95 dark:bg-[#14141C]/95 border border-slate-200 dark:border-white/10 p-3 sm:p-4 space-y-3 shadow-sm">
         <SpectrumDial
           leftLabel={pub.pair.left}
           rightLabel={pub.pair.right}
@@ -632,7 +704,7 @@ const WavelengthLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
         )}
 
         {pub.phase === 'TEAM_DIAL' && (
-          <div className="flex justify-center">
+          <div className="flex flex-col items-center gap-1.5">
             <button
               type="button"
               onClick={() => {
@@ -644,6 +716,9 @@ const WavelengthLocalView: React.FC<LocalGameRenderProps> = ({ onExit }) => {
             >
               Travar Ponteiro em {pub.needleAngle}°
             </button>
+            <p className="hidden sm:block text-[11px] text-slate-400">
+              Atalhos PC: ←/→ ajusta 1° (Shift ±5°) · Enter trava o ponteiro
+            </p>
           </div>
         )}
 

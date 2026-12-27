@@ -1,10 +1,15 @@
+import { fileURLToPath } from 'node:url';
+
+const dir = fileURLToPath(new URL('.', import.meta.url)).replace(/\\/g, '/');
+const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\\/g, '/');
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
-    './index.html',
-    './src/**/*.{ts,tsx}',
-    '../packages/game-sdk/src/**/*.{ts,tsx}',
-    '../games/*/src/**/*.{ts,tsx}',
+    `${dir}index.html`,
+    `${dir}src/**/*.{ts,tsx}`,
+    `${root}packages/game-sdk/src/**/*.{ts,tsx}`,
+    `${root}games/*/src/**/*.{ts,tsx}`,
   ],
   darkMode: 'class',
   theme: {

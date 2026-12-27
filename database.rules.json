@@ -18,6 +18,12 @@
         "houseRules": {
           ".write": "auth != null && (!root.child('hubRooms').child($roomCode).child('meta').child('hostId').exists() || root.child('hubRooms').child($roomCode).child('meta').child('hostId').val() == auth.uid)"
         },
+        "reactions": {
+          ".write": "auth != null"
+        },
+        "sessionScores": {
+          ".write": "auth != null && (root.child('hubRooms').child($roomCode).child('meta').child('hostId').val() == auth.uid || root.child('hubRooms').child($roomCode).child('players').child(auth.uid).exists())"
+        },
         "players": {
           "$uid": {
             ".write": "auth != null && (auth.uid == $uid || root.child('hubRooms').child($roomCode).child('meta').child('hostId').val() == auth.uid)"

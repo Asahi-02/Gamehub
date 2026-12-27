@@ -13,6 +13,16 @@ function gameStatePath(roomCode: string) {
 }
 
 /**
+ * Checks Firebase directly whether an embedded game's public state already exists.
+ * Must be called by the Host before `plugin.init()` to prevent F5 reloads from wiping live matches.
+ */
+export async function hasEmbeddedGameState(roomCode: string): Promise<boolean> {
+  if (!db || !roomCode) return false;
+  const snap = await get(ref(db, `${gameStatePath(roomCode)}/public`));
+  return snap.exists();
+}
+
+/**
  * Initializes the isolated gameState under `hubGameStates/{roomCode}`.
  * Keeping game state outside `hubRooms/{roomCode}` prevents parent `.read`
  * cascades from exposing `private/$uid` or host-only `secret` nodes.
@@ -85,6 +95,7 @@ export async function returnEmbeddedRoomToLobby(
 /**
  * Free-Tier optimized hook:
  * Every client attaches ONLY 2 listeners (`hubGameStates/{code}/public` and `private/${uid}`).
+ * Exposes `stateLoaded` so Host never calls `plugin.init()` before the initial snapshot resolves.
  * The Host also subscribes to `actions` and processes them serially through a queue lock
  * so simultaneous player submissions never overwrite each other.
  */
@@ -95,9 +106,10 @@ export function useEmbeddedGameState<TPublic, TPrivate, TSecret>(
   isHost: boolean,
   plugin: HubGamePlugin<TPublic, TPrivate, TSecret> | null,
   serverOffset = 0
-): { publicState: TPublic | null; privateState: TPrivate | null } {
+): { publicState: TPublic | null; privateState: TPrivate | null; stateLoaded: boolean } {
   const [publicState, setPublicState] = useState<TPublic | null>(null);
   const [privateState, setPrivateState] = useState<TPrivate | null>(null);
+  const [stateLoaded, setStateLoaded] = useState<boolean>(false);
 
   const publicRefObj = useRef<TPublic | null>(null);
   const roomRefObj = useRef<HubRoom | null>(room);
@@ -117,14 +129,25 @@ export function useEmbeddedGameState<TPublic, TPrivate, TSecret>(
     if (!db || !roomCode || !uid) {
       setPublicState(null);
       setPrivateState(null);
+      setStateLoaded(false);
       return undefined;
     }
+
+    setStateLoaded(false);
     const stateBase = gameStatePath(roomCode);
-    const u1 = onValue(ref(db, `${stateBase}/public`), (snap) => {
-      const val = snap.exists() ? (snap.val() as TPublic) : null;
-      publicRefObj.current = val;
-      setPublicState(val);
-    });
+    const u1 = onValue(
+      ref(db, `${stateBase}/public`),
+      (snap) => {
+        const val = snap.exists() ? (snap.val() as TPublic) : null;
+        publicRefObj.current = val;
+        setPublicState(val);
+        setStateLoaded(true);
+      },
+      (err) => {
+        console.error('[HubGameSDK] Erro ao ler gameState/public:', err);
+        setStateLoaded(true);
+      }
+    );
     const u2 = onValue(ref(db, `${stateBase}/private/${uid}`), (snap) => {
       setPrivateState(snap.exists() ? (snap.val() as TPrivate) : null);
     });
@@ -241,5 +264,5 @@ export function useEmbeddedGameState<TPublic, TPrivate, TSecret>(
     };
   }, [roomCode, isHost, plugin]);
 
-  return { publicState, privateState };
+  return { publicState, privateState, stateLoaded };
 }

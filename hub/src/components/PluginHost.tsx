@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
@@ -6,23 +6,22 @@ import {
   Loader2,
   Pause,
   Play,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import {
   dispatchEmbeddedAction,
   getDefaultHouseRules,
+  hasEmbeddedGameState,
   initEmbeddedGameState,
-  isSfxMuted,
   QuickRulesModal,
+  ReactionBar,
   returnEmbeddedRoomToLobby,
-  toggleSfxMuted,
   useEmbeddedGameState,
   useServerTimeOffset,
   type HubGamePlugin,
   type HubRoom,
 } from '@hub/game-sdk';
 import { loadEmbeddedPlugin } from '../registry/pluginRegistry';
+import { sendHubReaction } from '../services/hubRoomService';
 
 interface PluginHostProps {
   roomCode: string;
@@ -38,7 +37,6 @@ export default function PluginHost({ roomCode, room, gameId, uid, isHost }: Plug
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [showRules, setShowRules] = useState(false);
-  const [muted, setMuted] = useState(isSfxMuted);
   const serverOffset = useServerTimeOffset();
 
   useEffect(() => {
@@ -68,7 +66,7 @@ export default function PluginHost({ roomCode, room, gameId, uid, isHost }: Plug
     };
   }, [gameId, roomCode]);
 
-  const { publicState, privateState } = useEmbeddedGameState(
+  const { publicState, privateState, stateLoaded } = useEmbeddedGameState(
     roomCode,
     room,
     uid,
@@ -77,28 +75,47 @@ export default function PluginHost({ roomCode, room, gameId, uid, isHost }: Plug
     serverOffset
   );
 
+  const initStartedKeyRef = useRef<string | null>(null);
+
   const houseRules = {
     ...(plugin ? getDefaultHouseRules(plugin.houseRulesSchema) : {}),
     ...(room.houseRules?.[gameId] || {}),
   };
 
-  // Host initializes state if hubGameStates/{code}/public hasn't been created yet
+  // Host initializes state ONLY after initial snapshot resolved AND verified absent via get()
+  // Prevents F5 reload or Host migration from wiping an active match.
   useEffect(() => {
-    if (!isHost || !plugin || publicState !== null) return;
-    const players = Object.values(room.players || {}).filter((p) => p.role !== 'spectator');
-    const teams = Object.values(room.teams || {});
-    plugin
-      .init({
-        roomCode,
-        room,
-        players,
-        teams,
-        houseRules,
-        serverOffset,
-        setState: (snapshot) => initEmbeddedGameState(roomCode, snapshot),
+    if (!isHost || !plugin || !stateLoaded || publicState !== null) return;
+    const initKey = `${roomCode}:${room.activeGame?.launchId || gameId}`;
+    if (initStartedKeyRef.current === initKey) return;
+    initStartedKeyRef.current = initKey;
+
+    let cancelled = false;
+    hasEmbeddedGameState(roomCode)
+      .then((exists) => {
+        if (cancelled || exists) return undefined;
+        const players = Object.values(room.players || {}).filter((p) => p.role !== 'spectator');
+        const teams = Object.values(room.teams || {});
+        return plugin.init({
+          roomCode,
+          room,
+          players,
+          teams,
+          houseRules,
+          serverOffset,
+          setState: (snapshot) => initEmbeddedGameState(roomCode, snapshot),
+        });
       })
-      .catch((err) => setError(err?.message || 'Erro ao inicializar partida.'));
-  }, [isHost, plugin, publicState, roomCode]);
+      .catch((err) => {
+        if (cancelled) return;
+        initStartedKeyRef.current = null;
+        setError(err?.message || 'Erro ao inicializar partida.');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isHost, plugin, stateLoaded, publicState, roomCode, gameId, room.activeGame?.launchId]);
 
   const isSpectator = room.players?.[uid]?.role === 'spectator';
 
@@ -108,11 +125,13 @@ export default function PluginHost({ roomCode, room, gameId, uid, isHost }: Plug
     }
   };
 
-  if (loading) {
+  if (loading || (!stateLoaded && !error)) {
     return (
       <div className="min-h-[55vh] flex flex-col items-center justify-center gap-3 text-slate-500">
         <Loader2 className="w-8 h-8 animate-spin text-[#7C3AED]" />
-        <p className="text-sm font-bold">Carregando módulo do jogo...</p>
+        <p className="text-sm font-bold">
+          {loading ? 'Carregando módulo do jogo...' : 'Sincronizando partida...'}
+        </p>
       </div>
     );
   }
@@ -176,14 +195,17 @@ export default function PluginHost({ roomCode, room, gameId, uid, isHost }: Plug
               <span className="hidden sm:inline">{isPaused ? 'Retomar' : 'Pausar'}</span>
             </button>
           )}
-          <button
-            type="button"
-            onClick={() => setMuted(toggleSfxMuted())}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300"
-            aria-label="Alternar som"
-          >
-            {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-          </button>
+          <ReactionBar
+            compact
+            onSend={(emoji) =>
+              sendHubReaction(
+                roomCode,
+                uid,
+                room.players?.[uid]?.name || 'Jogador',
+                emoji
+              )
+            }
+          />
           <button
             type="button"
             onClick={() => setShowRules(true)}

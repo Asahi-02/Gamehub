@@ -184,8 +184,8 @@ export const LocalPlayersSetup: React.FC<LocalPlayersSetupProps> = ({
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
-      <div className="rounded-3xl bg-white/95 dark:bg-[#14141C]/95 border border-slate-200/80 dark:border-white/10 p-5 sm:p-6 space-y-2 shadow-sm">
+    <div className="max-w-4xl mx-auto space-y-3.5">
+      <div className="rounded-3xl bg-white/95 dark:bg-[#14141C]/95 border border-slate-200/80 dark:border-white/10 p-4 space-y-1.5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
             <Smartphone className="w-3.5 h-3.5" />
@@ -259,7 +259,7 @@ export const LocalPlayersSetup: React.FC<LocalPlayersSetupProps> = ({
             </button>
           </div>
 
-          <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+          <div className="space-y-2 max-h-[240px] overflow-y-auto pr-1">
             {players.map((p, idx) => (
               <div
                 key={p.id}
@@ -334,12 +334,12 @@ export const LocalPlayersSetup: React.FC<LocalPlayersSetupProps> = ({
             />
           )}
 
-          <div className="flex flex-col sm:flex-row gap-2.5">
+          <div className="sticky bottom-2 z-20 sm:static rounded-2xl bg-white/95 dark:bg-[#14141C]/95 backdrop-blur-md border border-slate-200/80 dark:border-white/15 sm:border-0 p-2.5 sm:p-0 shadow-xl sm:shadow-none flex flex-row gap-2">
             {onCancel && (
               <button
                 type="button"
                 onClick={onCancel}
-                className="px-5 py-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 font-bold text-sm"
+                className="px-4 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-slate-200 font-bold text-sm"
               >
                 Voltar
               </button>
@@ -347,7 +347,7 @@ export const LocalPlayersSetup: React.FC<LocalPlayersSetupProps> = ({
             <button
               type="button"
               onClick={handleStart}
-              className="flex-1 min-h-[50px] inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] hover:from-[#5B21B6] hover:to-[#6D28D9] active:scale-[0.98] text-white font-extrabold text-sm sm:text-base px-6 py-3.5 shadow-lg shadow-violet-600/25 transition-all"
+              className="flex-1 min-h-[48px] inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#6D28D9] to-[#7C3AED] hover:from-[#5B21B6] hover:to-[#6D28D9] active:scale-[0.98] text-white font-extrabold text-sm sm:text-base px-5 py-3 shadow-lg shadow-violet-600/25 transition-all"
             >
               <Play className="w-5 h-5 fill-current" />
               Iniciar Partida Local

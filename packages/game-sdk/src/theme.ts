@@ -8,9 +8,17 @@ const listeners = new Set<ThemeListener>();
 
 export function getSavedTheme(): ThemeMode {
   if (typeof window === 'undefined') return 'dark';
-  const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
-  if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  try {
+    const saved = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // ignore blocked storage
+  }
+  try {
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  } catch {
+    return 'dark';
+  }
 }
 
 export function applyTheme(theme: ThemeMode): void {
@@ -20,8 +28,12 @@ export function applyTheme(theme: ThemeMode): void {
     else root.classList.remove('dark');
   }
   if (typeof window !== 'undefined') {
-    localStorage.setItem(THEME_KEY, theme);
-    localStorage.setItem(LEGACY_THEME_KEY, theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+      localStorage.setItem(LEGACY_THEME_KEY, theme);
+    } catch {
+      // ignore blocked storage
+    }
   }
   listeners.forEach((cb) => cb(theme));
 }

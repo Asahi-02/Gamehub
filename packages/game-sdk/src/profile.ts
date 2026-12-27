@@ -32,10 +32,20 @@ export function getSavedProfile(): PlayerProfile {
       localStorage.getItem(PROFILE_KEY) || localStorage.getItem(LEGACY_PROFILE_KEY);
     if (!raw) return fallback;
     const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return fallback;
+    }
+    const rec = parsed as Record<string, unknown>;
     return {
-      name: typeof parsed.name === 'string' ? parsed.name : '',
-      avatarIcon: parsed.avatarIcon || fallback.avatarIcon,
-      avatarColor: parsed.avatarColor || fallback.avatarColor,
+      name: typeof rec.name === 'string' ? rec.name : '',
+      avatarIcon:
+        typeof rec.avatarIcon === 'string' && rec.avatarIcon
+          ? rec.avatarIcon
+          : fallback.avatarIcon,
+      avatarColor:
+        typeof rec.avatarColor === 'string' && rec.avatarColor
+          ? rec.avatarColor
+          : fallback.avatarColor,
     };
   } catch {
     return fallback;
@@ -44,14 +54,18 @@ export function getSavedProfile(): PlayerProfile {
 
 export function saveProfile(profile: PlayerProfile): PlayerProfile {
   const clean: PlayerProfile = {
-    name: profile.name.trim(),
-    avatarIcon: profile.avatarIcon || HUB_AVATAR_ICONS[0],
-    avatarColor: profile.avatarColor || HUB_AVATAR_COLORS[0],
+    name: (profile?.name || '').trim(),
+    avatarIcon: profile?.avatarIcon || HUB_AVATAR_ICONS[0],
+    avatarColor: profile?.avatarColor || HUB_AVATAR_COLORS[0],
   };
   if (typeof window !== 'undefined') {
-    const str = JSON.stringify(clean);
-    localStorage.setItem(PROFILE_KEY, str);
-    localStorage.setItem(LEGACY_PROFILE_KEY, str);
+    try {
+      const str = JSON.stringify(clean);
+      localStorage.setItem(PROFILE_KEY, str);
+      localStorage.setItem(LEGACY_PROFILE_KEY, str);
+    } catch {
+      // ignore blocked storage or quota errors
+    }
   }
   return clean;
 }

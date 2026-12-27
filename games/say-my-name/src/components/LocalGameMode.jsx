@@ -1351,12 +1351,12 @@ export default function LocalGameMode({ decks, onOpenDeckManager, onExit }) {
     }
 
     return (
-      <div className="max-w-5xl mx-auto px-4 py-6 space-y-5">
-        <div className="surface-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="max-w-5xl mx-auto px-3 sm:px-4 py-3 sm:py-5 space-y-3 pb-20 sm:pb-6">
+        <div className="surface-card p-3.5 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <AvatarBadge icon={player.avatarIcon} color={player.avatarColor} size="md" />
             <div>
-              <h2 className="font-display font-bold text-xl sm:text-2xl text-slate-900 dark:text-white">
+              <h2 className="font-display font-bold text-lg sm:text-2xl text-slate-900 dark:text-white leading-tight">
                 {player.name}: escolha {requiredKeep} de {hand.length} cartas
               </h2>
               <p className="text-xs text-slate-500">
@@ -1370,14 +1370,14 @@ export default function LocalGameMode({ decks, onOpenDeckManager, onExit }) {
             type="button"
             disabled={draftSelectedIds.length !== requiredKeep}
             onClick={handleConfirmPlayerDraft}
-            className="btn-emerald px-6 py-3.5"
+            className="hidden sm:inline-flex btn-emerald px-6 py-3"
           >
             <Check className="w-5 h-5" />
             Pronto! Ocultar ({draftSelectedIds.length}/{requiredKeep})
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3.5">
           {hand.map((card) => {
             const key = card._uid || card.id;
             const selected = draftSelectedIds.includes(key);
@@ -1392,36 +1392,36 @@ export default function LocalGameMode({ decks, onOpenDeckManager, onExit }) {
                     selected ? prev.filter((k) => k !== key) : [...prev, key]
                   )
                 }
-                className={`text-left rounded-3xl p-4 border-2 transition-all space-y-2 ${
+                className={`text-left rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 border-2 transition-all space-y-1.5 sm:space-y-2 ${
                   selected
                     ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-500/10 shadow-lg'
                     : 'border-slate-200 dark:border-white/10 bg-white dark:bg-[#14141C]'
                 } ${disabled ? 'opacity-45' : ''}`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-slate-400">{card.id}</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold text-slate-400">{card.id}</span>
                   <div
-                    className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                    className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
                       selected ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300'
                     }`}
                   >
-                    {selected && <Check className="w-3.5 h-3.5" />}
+                    {selected && <Check className="w-3 h-3 sm:w-3.5 sm:h-3.5" />}
                   </div>
                 </div>
                 {isTeams ? (
                   <>
-                    <span className={`inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full ${activeCat.badgeClass}`}>
+                    <span className={`inline-block text-[9px] sm:text-[10px] font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full ${activeCat.badgeClass}`}>
                       {card[activeCat.subtypeField]}
                     </span>
-                    <p className="font-display font-bold text-lg text-slate-900 dark:text-white">
+                    <p className="font-display font-bold text-sm sm:text-lg text-slate-900 dark:text-white leading-tight">
                       {card[activeCat.field]}
                     </p>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-[10px] sm:text-xs text-slate-500 leading-tight">
                       Proibida: <strong className="text-rose-500">{card.palavra_chave}</strong>
                     </p>
                   </>
                 ) : (
-                  <div className="text-xs space-y-1">
+                  <div className="text-[10px] sm:text-xs space-y-1 leading-tight">
                     <p className="font-bold text-emerald-600 dark:text-emerald-300">👤 {card.personalidade}</p>
                     <p className="font-bold text-purple-600 dark:text-[#E9D5FF]">🎬 {card.filmes_tv_musica}</p>
                     <p className="font-bold text-violet-700 dark:text-violet-300">✨ {card.vale_tudo}</p>
@@ -1430,6 +1430,22 @@ export default function LocalGameMode({ decks, onOpenDeckManager, onExit }) {
               </button>
             );
           })}
+        </div>
+
+        {/* Sticky bottom confirm bar on mobile (thumb-friendly, zero scroll back up) */}
+        <div className="sticky bottom-2 z-30 sm:hidden rounded-2xl bg-white/95 dark:bg-[#14141C]/95 backdrop-blur-md border border-slate-200 dark:border-white/15 px-3.5 py-2.5 shadow-2xl flex items-center justify-between gap-2">
+          <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">
+            {draftSelectedIds.length}/{requiredKeep} cartas
+          </span>
+          <button
+            type="button"
+            disabled={draftSelectedIds.length !== requiredKeep}
+            onClick={handleConfirmPlayerDraft}
+            className="btn-emerald px-4 py-2 text-xs"
+          >
+            <Check className="w-4 h-4" />
+            Pronto! Ocultar
+          </button>
         </div>
       </div>
     );

@@ -119,11 +119,44 @@
   animation: shutterOpen 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes floatReaction {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.75);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-110px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-150px) scale(0.92);
+  }
+}
+
+.animate-float-reaction {
+  animation: floatReaction 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-card-enter,
   .animate-card-flip,
   .animate-pop-badge,
   .animate-shutter-open,
+  .animate-float-reaction,
   .animate-bounce,
   .animate-pulse {
     animation: none !important;

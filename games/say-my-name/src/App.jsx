@@ -11,7 +11,13 @@ import LocalGameMode from './components/LocalGameMode';
 import { useTheme } from './hooks/useTheme';
 import { useServerTimeOffset } from './hooks/useServerTime';
 import { useRoom } from './hooks/useRoom';
-import { getSavedProfile, getUrlRoomParams } from '@hub/game-sdk';
+import {
+  applyPreferences,
+  ConnectionStatusBanner,
+  getSavedPreferences,
+  getSavedProfile,
+  getUrlRoomParams,
+} from '@hub/game-sdk';
 import { getAllAvailableDecks } from './utils/deckStorage';
 import { createRoom, joinRoom, leaveRoom } from './services/roomService';
 import { PHASES } from './utils/constants';
@@ -59,6 +65,10 @@ export default function App() {
   useEffect(() => {
     refreshDecks();
   }, [refreshDecks]);
+
+  useEffect(() => {
+    applyPreferences(getSavedPreferences());
+  }, []);
 
   // Auto-enter room when launched from Heid Gameboard Hub (?room=CODE&fromHub=1)
   useEffect(() => {
@@ -265,10 +275,12 @@ export default function App() {
 
   return (
     <div className="min-h-dvh flex flex-col">
+      <ConnectionStatusBanner disabled={localMode} />
       <Navbar
         isDark={isDark}
         toggleTheme={toggleTheme}
         roomCode={activeRoomCode}
+        isHost={isHost}
         onOpenDeckManager={canOpenDecks ? () => setShowDeckManager((v) => !v) : null}
         onLeaveRoom={activeRoomCode ? handleLeaveRoom : null}
         showDeckButton={canOpenDecks}

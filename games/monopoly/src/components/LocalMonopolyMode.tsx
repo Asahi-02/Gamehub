@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Dices,
   Play,
@@ -110,6 +110,42 @@ export default function LocalMonopolyMode({ onExit }: Props) {
   const activePlayer = state.players[currentTurnUid];
   const sym = state.boardConfig.currencySymbol;
   const playersArr = Object.values(state.players || {}).sort((a, b) => a.joinedAt - b.joinedAt);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedSpace(null);
+        setDeckOwnerUid(null);
+        setShowTrade(false);
+        setShowGuide(false);
+        setShowEditor(false);
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey || e.code !== 'Space') return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      const anyModalOpen = Boolean(
+        selectedSpace !== null || deckOwnerUid || showTrade || showGuide || showEditor
+      );
+      if (anyModalOpen || state.phase !== 'PLAYING' || !activePlayer || activePlayer.bankrupt) {
+        return;
+      }
+      if (state.pendingDebt || state.subPhase === 'AUCTION') return;
+      if (state.subPhase === 'ROLL' && !activePlayer.inJail) {
+        e.preventDefault();
+        monopolySound.dice();
+        mutate((d) => applyRollDice(d, currentTurnUid));
+      } else if (state.subPhase === 'END_TURN') {
+        e.preventDefault();
+        mutate((d) => applyEndTurn(d, currentTurnUid));
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedSpace, deckOwnerUid, showTrade, showGuide, showEditor, state, activePlayer, currentTurnUid]);
 
   const handleAddPlayer = (e: React.FormEvent) => {
     e.preventDefault();
@@ -371,7 +407,7 @@ export default function LocalMonopolyMode({ onExit }: Props) {
   ).length;
 
   return (
-    <div className="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+    <div className="max-w-[1440px] mx-auto px-2.5 sm:px-5 py-2.5 sm:py-3 grid grid-cols-1 xl:grid-cols-12 gap-3 sm:gap-4 items-start pb-24 xl:pb-3">
       <CardAcquisitionToast state={state} />
       {showGuide && <QuickGuideModal onClose={() => setShowGuide(false)} />}
 
@@ -507,8 +543,8 @@ export default function LocalMonopolyMode({ onExit }: Props) {
         <MonopolyBoard2D state={state} onSelectSpace={setSelectedSpace} />
       </div>
 
-      {/* Right: Turn Controls & Players */}
-      <div className="xl:col-span-4 space-y-4">
+      {/* Right: Turn Controls & Players (scrolls internally on desktop) */}
+      <div className="xl:col-span-4 space-y-3 xl:max-h-[calc(100dvh-5rem)] xl:overflow-y-auto xl:pr-1">
         <div className="surface-card p-4 space-y-3 border-2 border-[#7C3AED]/40">
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -643,6 +679,9 @@ export default function LocalMonopolyMode({ onExit }: Props) {
               <SkipForward className="w-5 h-5" /> Passar para Próximo Jogador
             </button>
           )}
+          <p className="hidden sm:block text-[11px] text-slate-400 text-center">
+            Atalhos PC: Espaço Rolar/Encerrar · Esc Fechar modais
+          </p>
 
           <div className="flex justify-between pt-2 border-t border-slate-200 dark:border-white/10">
             <button type="button" onClick={onExit} className="btn-ghost text-[11px] py-1 px-2">
@@ -713,6 +752,83 @@ export default function LocalMonopolyMode({ onExit }: Props) {
           })}
         </div>
       </div>
+
+      {/* Sticky Thumb-Reachable Turn Dock (Mobile & Tablet < xl) */}
+      {activePlayer && (
+        <div className="fixed bottom-2 inset-x-2.5 z-30 xl:hidden rounded-2xl bg-white/95 dark:bg-[#14141C]/95 backdrop-blur-md border-2 border-[#7C3AED]/45 shadow-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-[10px] font-extrabold uppercase text-slate-400 leading-none truncate">
+              {activePlayer.avatarIcon} {activePlayer.name}
+            </p>
+            <p className="font-display font-bold text-sm text-emerald-600 dark:text-emerald-400 tabular-nums">
+              {sym} {activePlayer.money}
+            </p>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => setDeckOwnerUid(currentTurnUid)}
+              className="btn-ghost text-xs py-2 px-2.5"
+              aria-label="Minhas Cartas"
+            >
+              <Layers className="w-4 h-4 text-[#7C3AED]" />
+              <span className="font-extrabold">{myPropCount}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openTradeWith()}
+              className="btn-ghost text-xs py-2 px-2.5"
+              aria-label="Negociar"
+            >
+              <ArrowLeftRight className="w-4 h-4" />
+            </button>
+
+            {state.subPhase === 'ROLL' && (
+              <button
+                type="button"
+                onClick={() => {
+                  monopolySound.dice();
+                  mutate((d) => applyRollDice(d, currentTurnUid));
+                }}
+                className="btn-primary text-xs py-2 px-3.5"
+              >
+                <Dices className="w-4 h-4" /> Rolar
+              </button>
+            )}
+            {state.subPhase === 'DECIDE_BUY' && state.pendingSpaceIndex !== null && (
+              <>
+                <button
+                  type="button"
+                  disabled={activePlayer.money < (state.boardConfig.spaces[state.pendingSpaceIndex]?.price || 0)}
+                  onClick={() => {
+                    monopolySound.buy();
+                    mutate((d) => applyBuyPending(d, currentTurnUid));
+                  }}
+                  className="btn-emerald text-xs py-2 px-3"
+                >
+                  <Check className="w-4 h-4" /> Comprar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => mutate((d) => applyDeclinePending(d, currentTurnUid))}
+                  className="btn-lilac text-xs py-2 px-2.5"
+                >
+                  <Gavel className="w-4 h-4" />
+                </button>
+              </>
+            )}
+            {state.subPhase === 'END_TURN' && (
+              <button
+                type="button"
+                onClick={() => mutate((d) => applyEndTurn(d, currentTurnUid))}
+                className="btn-emerald text-xs py-2 px-3.5"
+              >
+                <SkipForward className="w-4 h-4" /> Passar
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

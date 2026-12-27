@@ -97,7 +97,9 @@ Ao criar `games/<game-id>/`, complete **todos** os passos abaixo:
    - **`database.rules.json`**: adicionar o namespace isolado `games/<game-id>/$roomCode` com regras de segurança adequadas (separando nós privados/anti-spoiler quando o jogo tiver cartas ou papéis secretos).
    - **`package.json` (raiz)**: adicionar scripts `dev:<game-id>`, `build:<game-id>` e incluir `&& npm run build:<game-id>` em `build:all`.
 
-5. **Validação final:**
+5. **Validação final obrigatória (`verify-hub-game`):**
+   - Ative e siga integralmente a skill [verify-hub-game](file:///c:/Users/Pedro%20Heidemann/Documents/DOCUMENTOS/PROGRAMA%C3%87%C3%83O/codigos/antigravity/jogos%20de%20tabuleiro/say%20my%20name/.agents/skills/verify-hub-game/SKILL.md) (4 Gates: build/CSS/estática, estabilidade & navegação anti-regressão com `F5` sem reset, playtest real Desktop `1280×800` & Mobile `390×844` `100dvh`, e acabamento/QoL).
    - Validar todos os arquivos `.json` modificados/criados (`package.json`, `firebase.json`, `database.rules.json`, baralhos/tabuleiros JSON).
    - Garantir que `fetch` de assets estáticos use `${import.meta.env.BASE_URL}` para funcionar sob `/games/<game-id>/`.
+   - Garantir `postcss.config.js` e `tailwind.config.js` independentes de `cwd`, e `<AppErrorBoundary>` no entrypoint de jogos `standalone`.
    - Informar ao usuário os comandos para instalar/buildar/publicar (`npm install`, `npm run build:all`, `firebase deploy`).

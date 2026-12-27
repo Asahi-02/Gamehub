@@ -24,8 +24,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import {
+  applyPreferences,
   applyTheme,
+  ConnectionStatusBanner,
   ensureAnonymousAuth,
+  getSavedPreferences,
   getSavedProfile,
   getSavedTheme,
   getUrlRoomParams,
@@ -33,6 +36,7 @@ import {
   returnToHubLobby,
   saveProfile,
   toggleSavedTheme,
+  useTurnNotification,
   type PlayerProfile,
   type ThemeMode,
 } from '@hub/game-sdk';
@@ -107,6 +111,10 @@ export default function App() {
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    applyPreferences(getSavedPreferences());
+  }, []);
 
   useEffect(() => {
     if (!isFirebaseConfigured) return;
@@ -189,6 +197,43 @@ export default function App() {
   const isSpectator = Boolean(state && state.phase !== 'LOBBY' && uid && !state.players[uid]);
   const sym = state?.boardConfig?.currencySymbol || 'R$';
 
+  useTurnNotification(isMyTurn && !localMode, 'Sua vez no Empório Magnata');
+
+  // PC keyboard shortcuts (Space = Roll/End Turn, Esc = close modals)
+  useEffect(() => {
+    if (localMode) return undefined;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedSpace(null);
+        setDeckOwnerUid(null);
+        setShowTrade(false);
+        setShowGuide(false);
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey || e.code !== 'Space') return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      const anyModalOpen = Boolean(selectedSpace !== null || deckOwnerUid || showTrade || showGuide);
+      if (anyModalOpen || !state || state.phase !== 'PLAYING' || !isMyTurn || !me || me.bankrupt) {
+        return;
+      }
+      if (state.pendingDebt || state.subPhase === 'AUCTION') return;
+      if (state.subPhase === 'ROLL' && !me.inJail) {
+        e.preventDefault();
+        monopolySound.dice();
+        rollDiceAction(roomCode, uid!);
+      } else if (state.subPhase === 'END_TURN') {
+        e.preventDefault();
+        endTurnAction(roomCode, uid!);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [localMode, selectedSpace, deckOwnerUid, showTrade, showGuide, state, isMyTurn, me, roomCode, uid]);
+
   const openTradeWith = (spaceIdx?: number, ownerId?: string) => {
     setTradeTarget(ownerId);
     setTradeReqSpace(spaceIdx ?? null);
@@ -262,6 +307,7 @@ export default function App() {
 
   return (
     <div className="min-h-dvh flex flex-col">
+      <ConnectionStatusBanner disabled={localMode} />
       {showGuide && <QuickGuideModal onClose={() => setShowGuide(false)} />}
 
       {/* Navbar */}
@@ -300,7 +346,7 @@ export default function App() {
             </button>
             <button
               type="button"
-              onClick={() => returnToHubLobby(roomCode, false)}
+              onClick={() => returnToHubLobby(roomCode, isHost)}
               className="btn-ghost text-xs py-1.5 px-2.5"
               title="Voltar ao Heid Gameboard Hub"
             >
@@ -405,7 +451,7 @@ export default function App() {
           />
         ) : (
           /* ==================== ACTIVE GAMEPLAY ==================== */
-          <div className="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+          <div className="max-w-[1440px] mx-auto px-2.5 sm:px-5 py-2.5 sm:py-3 grid grid-cols-1 xl:grid-cols-12 gap-3 sm:gap-4 items-start pb-24 xl:pb-3">
             <CardAcquisitionToast state={state} />
 
             {selectedSpace !== null && uid && (
@@ -451,8 +497,8 @@ export default function App() {
               <MonopolyBoard2D state={state} onSelectSpace={setSelectedSpace} />
             </div>
 
-            {/* Right: Turn Coach + Actions + Players */}
-            <div className="xl:col-span-4 space-y-4">
+            {/* Right: Turn Coach + Actions + Players (scrolls internally on desktop) */}
+            <div className="xl:col-span-4 space-y-3 xl:max-h-[calc(100dvh-5rem)] xl:overflow-y-auto xl:pr-1">
               {isSpectator && (
                 <div className="rounded-2xl border-2 border-[#C084FC]/50 bg-[#E9D5FF]/50 dark:bg-[#6D28D9]/20 px-4 py-2.5 flex items-center gap-2 text-xs font-bold text-[#5B21B6] dark:text-[#E9D5FF]">
                   <Eye className="w-4 h-4 shrink-0" />
@@ -619,6 +665,9 @@ export default function App() {
                         <SkipForward className="w-5 h-5" /> Encerrar Turno
                       </button>
                     )}
+                    <p className="hidden sm:block text-[11px] text-slate-400 text-center">
+                      Atalhos PC: Espaço Rolar/Encerrar · Esc Fechar modais
+                    </p>
                   </div>
                 )}
 
@@ -746,6 +795,84 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            {/* Sticky Thumb-Reachable Turn Dock (Mobile & Tablet < xl) */}
+            {me && !me.bankrupt && (
+              <div className="fixed bottom-2 inset-x-2.5 z-30 xl:hidden rounded-2xl bg-white/95 dark:bg-[#14141C]/95 backdrop-blur-md border-2 border-[#7C3AED]/45 shadow-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="text-[10px] font-extrabold uppercase text-slate-400 leading-none truncate">
+                    {isMyTurn ? 'Sua vez!' : `Vez de ${state.players[currentTurnUid]?.name || '...'}`}
+                  </p>
+                  <p className="font-display font-bold text-sm text-emerald-600 dark:text-emerald-400 tabular-nums">
+                    {sym} {me.money}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setDeckOwnerUid(uid!)}
+                    className="btn-ghost text-xs py-2 px-2.5"
+                    aria-label="Minhas Cartas"
+                  >
+                    <Layers className="w-4 h-4 text-[#7C3AED]" />
+                    <span className="font-extrabold">{myOwnedCount}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openTradeWith()}
+                    className="btn-ghost text-xs py-2 px-2.5"
+                    aria-label="Negociar"
+                  >
+                    <ArrowLeftRight className="w-4 h-4" />
+                  </button>
+
+                  {isMyTurn && state.subPhase === 'ROLL' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        monopolySound.dice();
+                        rollDiceAction(roomCode, uid!);
+                      }}
+                      className="btn-primary text-xs py-2 px-3.5"
+                    >
+                      <Dices className="w-4 h-4" /> Rolar
+                    </button>
+                  )}
+                  {isMyTurn && state.subPhase === 'DECIDE_BUY' && state.pendingSpaceIndex !== null && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={me.money < (state.boardConfig.spaces[state.pendingSpaceIndex]?.price || 0)}
+                        onClick={() => {
+                          monopolySound.buy();
+                          buyPendingPropertyAction(roomCode, uid!);
+                        }}
+                        className="btn-emerald text-xs py-2 px-3"
+                      >
+                        <Check className="w-4 h-4" /> Comprar
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => declinePendingPropertyAction(roomCode, uid!)}
+                        className="btn-lilac text-xs py-2 px-2.5"
+                      >
+                        <Gavel className="w-4 h-4" />
+                      </button>
+                    </>
+                  )}
+                  {isMyTurn && state.subPhase === 'END_TURN' && (
+                    <button
+                      type="button"
+                      onClick={() => endTurnAction(roomCode, uid!)}
+                      className="btn-emerald text-xs py-2 px-3.5"
+                    >
+                      <SkipForward className="w-4 h-4" /> Passar
+                    </button>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </main>

@@ -95,12 +95,12 @@ export const SpectrumDial: React.FC<SpectrumDialProps> = ({
   };
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-3">
-      <div className="relative rounded-3xl bg-slate-900/[0.04] dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 px-3 pt-4 pb-2 overflow-hidden">
+    <div className="w-full max-w-xl mx-auto space-y-2">
+      <div className="relative rounded-3xl bg-slate-900/[0.04] dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 px-2 pt-2.5 pb-1.5 overflow-hidden">
         <svg
           ref={svgRef}
           viewBox="0 0 400 228"
-          className={`w-full h-auto select-none touch-none ${
+          className={`w-full max-h-[195px] sm:max-h-[225px] lg:max-h-[240px] h-auto mx-auto block select-none touch-none ${
             interactive ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'
           }`}
           onPointerDown={handlePointerDown}
@@ -239,20 +239,20 @@ export const SpectrumDial: React.FC<SpectrumDialProps> = ({
       </div>
 
       {/* Left ↔ Right Opposition Labels */}
-      <div className="grid grid-cols-2 gap-3">
-        <div className="rounded-2xl bg-gradient-to-br from-[#6D28D9]/12 to-[#C084FC]/18 dark:from-[#6D28D9]/35 dark:to-[#C084FC]/20 border border-[#C084FC]/40 p-3.5 text-left">
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-[#E9D5FF]">
-            ← Extremo Esquerdo (0°)
+      <div className="grid grid-cols-2 gap-2.5">
+        <div className="rounded-2xl bg-gradient-to-br from-[#6D28D9]/12 to-[#C084FC]/18 dark:from-[#6D28D9]/35 dark:to-[#C084FC]/20 border border-[#C084FC]/40 px-3 py-2 text-left">
+          <p className="text-[9px] font-extrabold uppercase tracking-wider text-[#6D28D9] dark:text-[#E9D5FF]">
+            ← Esquerda (0°)
           </p>
-          <p className="font-display font-bold text-base sm:text-xl text-slate-900 dark:text-white leading-tight mt-0.5">
+          <p className="font-display font-bold text-sm sm:text-lg text-slate-900 dark:text-white leading-tight mt-0.5">
             {leftLabel}
           </p>
         </div>
-        <div className="rounded-2xl bg-gradient-to-bl from-emerald-500/15 to-teal-400/10 dark:from-emerald-500/30 dark:to-teal-500/15 border border-emerald-500/35 p-3.5 text-right">
-          <p className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-            Extremo Direito (180°) →
+        <div className="rounded-2xl bg-gradient-to-bl from-emerald-500/15 to-teal-400/10 dark:from-emerald-500/30 dark:to-teal-500/15 border border-emerald-500/35 px-3 py-2 text-right">
+          <p className="text-[9px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+            Direita (180°) →
           </p>
-          <p className="font-display font-bold text-base sm:text-xl text-slate-900 dark:text-white leading-tight mt-0.5">
+          <p className="font-display font-bold text-sm sm:text-lg text-slate-900 dark:text-white leading-tight mt-0.5">
             {rightLabel}
           </p>
         </div>
@@ -260,29 +260,29 @@ export const SpectrumDial: React.FC<SpectrumDialProps> = ({
 
       {/* Precision Controls */}
       {interactive && (
-        <div className="flex items-center justify-center gap-2">
+        <div className="flex items-center justify-center gap-1.5">
           <button
             type="button"
             onClick={() => nudge(-5)}
-            className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-extrabold hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-extrabold hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95"
           >
             -5°
           </button>
           <button
             type="button"
             onClick={() => nudge(-1)}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95"
+            className="p-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95"
             aria-label="Mover 1 grau para esquerda"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <span className="text-xs font-bold text-slate-500 px-2">
-            Arraste o arco ou ajuste aqui
+          <span className="text-[11px] font-bold text-slate-500 px-1.5 hidden sm:inline">
+            Arraste o arco ou ajuste
           </span>
           <button
             type="button"
             onClick={() => nudge(1)}
-            className="p-2 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95"
+            className="p-1.5 rounded-xl bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95"
             aria-label="Mover 1 grau para direita"
           >
             <ChevronRight className="w-4 h-4" />
@@ -290,7 +290,7 @@ export const SpectrumDial: React.FC<SpectrumDialProps> = ({
           <button
             type="button"
             onClick={() => nudge(5)}
-            className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-extrabold hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95"
+            className="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-extrabold hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95"
           >
             +5°
           </button>

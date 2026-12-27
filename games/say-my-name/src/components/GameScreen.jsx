@@ -250,6 +250,37 @@ export default function GameScreen({
     }
   };
 
+  // PC keyboard shortcuts during active turn
+  useEffect(() => {
+    if (!isActivePlayer || turn?.status !== 'ACTIVE' || pickingFfaGuesser || confirmEnd) {
+      return undefined;
+    }
+    const onKeyDown = (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) {
+        return;
+      }
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (busy) return;
+        if (isTeams) {
+          onCorrectTeams();
+        } else {
+          setPickingFfaGuesser(true);
+        }
+      } else if (e.key === 'ArrowRight' && canPassNow) {
+        e.preventDefault();
+        if (!busy) onPass();
+      } else if (e.key.toLowerCase() === 'p') {
+        e.preventDefault();
+        togglePauseTurn(code, room, serverOffset).catch(() => {});
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
   const isWaiting = !turn || turn.status === 'WAITING';
   const isPaused = turn?.status === 'PAUSED';
   const isReview = turn?.status === 'REVIEW';
@@ -681,6 +712,9 @@ export default function GameScreen({
                       </span>
                     </button>
                   </div>
+                  <p className="hidden sm:block text-[11px] text-slate-400 text-center">
+                    Atalhos PC: Espaço Acertou · → Passar · P Pausar
+                  </p>
                 </div>
               )}
             </div>

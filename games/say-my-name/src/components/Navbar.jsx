@@ -19,6 +19,7 @@ export default function Navbar({
   isDark,
   toggleTheme,
   roomCode,
+  isHost = false,
   onOpenDeckManager,
   onLeaveRoom,
   showDeckButton = true,
@@ -78,7 +79,7 @@ export default function Navbar({
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => returnToHubLobby(roomCode || '', false)}
+            onClick={() => returnToHubLobby(roomCode || '', isHost)}
             className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200/80 dark:bg-white/5 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200 transition-colors"
             title="Voltar ao Heid Gameboard Hub"
           >

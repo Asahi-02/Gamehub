@@ -8,6 +8,7 @@
     "games/*"
   ],
   "scripts": {
+    "dev": "node scripts/dev-all.mjs",
     "dev:hub": "npm --workspace=hub run dev",
     "dev:say-my-name": "npm --workspace=games/say-my-name run dev",
     "dev:monopoly": "npm --workspace=games/monopoly run dev",

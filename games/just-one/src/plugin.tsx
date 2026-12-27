@@ -19,6 +19,7 @@ import {
   PassDeviceGate,
   playSfx,
   SyncedTimer,
+  useTurnNotification,
   type GameRenderProps,
   type HouseRuleField,
   type HubGamePlugin,
@@ -134,10 +135,19 @@ const JustOneOnlineView: React.FC<
     }
   }, [publicState?.phase, publicState?.lastOutcome?.status]);
 
+  const isGuesserHook = Boolean(publicState && publicState.guesserId === uid);
+  const isMyTurnJO = Boolean(
+    publicState &&
+      !isSpectator &&
+      ((publicState.phase === 'GUESSING' && isGuesserHook) ||
+        (publicState.phase === 'WRITE_CLUES' && !isGuesserHook))
+  );
+  useTurnNotification(isMyTurnJO, 'Sua vez em Só Uma');
+
   if (!publicState) return null;
 
   const guesser = room.players?.[publicState.guesserId];
-  const isGuesser = publicState.guesserId === uid;
+  const isGuesser = isGuesserHook;
   const activePlayers = Object.values(room.players || {}).filter((p) => p.role !== 'spectator');
 
   if (publicState.phase === 'FINISHED') {
@@ -545,7 +555,14 @@ const JustOneOnlineView: React.FC<
         )}
       </div>
 
-      <ActionLogFeed entries={publicState.logs || []} />
+      <details className="rounded-2xl bg-slate-50/80 dark:bg-white/[0.03] border border-slate-200/70 dark:border-white/10 overflow-hidden">
+        <summary className="px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-slate-500 cursor-pointer select-none">
+          Histórico de Ações ({(publicState.logs || []).length})
+        </summary>
+        <div className="p-2 pt-0">
+          <ActionLogFeed entries={publicState.logs || []} />
+        </div>
+      </details>
     </div>
   );
 };

@@ -33,6 +33,25 @@ export interface HubActiveGame {
   runtime?: 'embedded' | 'standalone';
 }
 
+export interface HubRoomReaction {
+  id: string;
+  emoji: string;
+  senderId: string;
+  senderName: string;
+  createdAt: number;
+}
+
+export interface HubSessionScoreEntry {
+  uid: string;
+  name: string;
+  avatarIcon: string;
+  avatarColor: string;
+  wins: number;
+  gamesPlayed: number;
+  totalPoints: number;
+  lastWonAt?: number;
+}
+
 export interface HubRoom {
   meta: {
     code: string;
@@ -45,6 +64,8 @@ export interface HubRoom {
   selectedGameId: string;
   houseRules?: Record<string, Record<string, unknown>>;
   activeGame?: HubActiveGame | null;
+  reactions?: { latest?: HubRoomReaction | null } | null;
+  sessionScores?: Record<string, HubSessionScoreEntry> | null;
 }
 
 export interface GameManifest {
