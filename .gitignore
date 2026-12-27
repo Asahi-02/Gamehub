@@ -1,7 +1,15 @@
-node_modules
-dist
-.env
-.env.local
-.firebase
-firebase-debug.log
+# Dependências e builds
+node_modules/
+dist/
+build/
+
+# Variáveis de ambiente e segredos locais
+.env*
+!.env.example
 *.local
+
+# Firebase cache, logs e chaves privadas de Service Account
+.firebase/
+firebase-debug*.log
+*serviceAccountKey*.json
+*firebase-adminsdk*.json
